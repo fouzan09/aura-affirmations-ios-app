@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura: Affirmations &amp; Subliminals for iPhone</title>
+<meta name="description" content="Aura turns your goals into personal affirmations and subliminal audio sessions.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg1:#0f0a24; --bg2:#240d38; --pink:#fa8cbf; --violet:#9473ff; --text:#f4eefe; --muted:#bdb2d6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text);
+         background: linear-gradient(180deg, var(--bg1), var(--bg2)) fixed; line-height: 1.6; overflow-x: hidden; }
+  .glow { position: fixed; border-radius: 50%; filter: blur(120px); z-index: -1; opacity: .45; }
+  .g1 { width: 480px; height: 480px; background: var(--violet); top: -160px; left: -120px; }
+  .g2 { width: 420px; height: 420px; background: var(--pink); bottom: -160px; right: -120px; opacity: .3; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 90px 0 60px; text-align: center; }
+  header img { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 20px 60px rgba(250,140,191,.35); }
+  h1 { font-family: "New York", Georgia, serif; font-size: clamp(44px, 8vw, 76px); font-weight: 600; margin-top: 24px; letter-spacing: -1px; }
+  .tag { font-size: 20px; color: var(--muted); max-width: 620px; margin: 12px auto 32px; }
+  .btn { display: inline-block; padding: 15px 30px; border-radius: 999px; font-weight: 600; text-decoration: none; color: #fff;
+         background: linear-gradient(135deg, var(--pink), var(--violet)); box-shadow: 0 10px 30px rgba(250,140,191,.35); margin: 6px; }
+  .btn.ghost { background: rgba(255,255,255,.08); box-shadow: none; border: 1px solid rgba(255,255,255,.15); }
+  .quote { font-family: Georgia, serif; font-size: clamp(22px, 3.4vw, 32px); text-align: center; margin: 30px auto 70px; max-width: 760px;
+           padding: 40px 30px; border-radius: 28px; background: linear-gradient(135deg, rgba(250,140,191,.25), rgba(148,115,255,.25));
+           border: 1px solid rgba(255,255,255,.15); min-height: 160px; display: flex; align-items: center; justify-content: center; transition: opacity .6s; }
+  h2 { font-family: Georgia, serif; font-size: 34px; font-weight: 600; text-align: center; margin-bottom: 30px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 80px; }
+  .card { padding: 24px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(10px); }
+  .card .ic { font-size: 28px; }
+  .card h3 { font-size: 18px; margin: 10px 0 6px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 80px; font-size: 15px; }
+  td { padding: 14px 12px; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
+  td:first-child { color: var(--muted); width: 62%; }
+  .steps { counter-reset: s; list-style: none; max-width: 640px; margin: 0 auto 80px; }
+  .steps li { counter-increment: s; padding: 16px 16px 16px 60px; position: relative; margin-bottom: 12px; border-radius: 16px; background: rgba(255,255,255,.05); }
+  .steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 30px; height: 30px; border-radius: 50%;
+                      background: linear-gradient(135deg, var(--pink), var(--violet)); display: grid; place-items: center; font-weight: 700; }
+  code { background: rgba(255,255,255,.1); padding: 2px 6px; border-radius: 6px; font-size: 14px; }
+  footer { text-align: center; color: var(--muted); padding: 40px 0 60px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<div class="wrap">
+  <header>
+    <img src="icon.png" alt="Aura app icon">
+    <h1>Aura</h1>
+    <p class="tag">Rewire your mind for the life you want. Affirmations and subliminals built from <em>your</em> goals, for iPhone.</p>
+    <a class="btn" href="https://github.com/fouzan09/aura-affirmations-ios-app">View the code on GitHub</a>
+    <a class="btn ghost" href="#run">Run it on your iPhone</a>
+  </header>
+
+  <div class="quote" id="quote">I am confident, bold and unstoppable.</div>
+
+  <h2>Everything in one calm place</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">🎯</div><h3>Built from your goals</h3><p>Describe goals in your own words. Aura rewrites them as present-tense affirmations, in bold and gentle versions, using your name.</p></div>
+    <div class="card"><div class="ic">🎧</div><h3>Subliminal studio</h3><p>Your affirmations sit under binaural beats, ocean, rain or noise. Choose subliminal, whisper or audible, and stack up to 3 voice layers.</p></div>
+    <div class="card"><div class="ic">🎙️</div><h3>Your own voice</h3><p>Record yourself reading your affirmations from a teleprompter and loop it as your subliminal.</p></div>
+    <div class="card"><div class="ic">👁️</div><h3>Visual subliminals</h3><p>A hypnotic animated screen that flashes your affirmations for a split second, or plays them as a slow slideshow.</p></div>
+    <div class="card"><div class="ic">☀️</div><h3>3-minute ritual</h3><p>Breathe, say 5 affirmations out loud, note what you're grateful for, set one intention. Keep your streak going.</p></div>
+    <div class="card"><div class="ic">🪞</div><h3>Mirror work</h3><p>Uses the front camera as a mirror with your affirmations on top, so you can say them to yourself.</p></div>
+    <div class="card"><div class="ic">📓</div><h3>Journal &amp; evidence log</h3><p>Mood chart, gratitude, and daily wins: real evidence that the new belief is true.</p></div>
+    <div class="card"><div class="ic">🌙</div><h3>Sleep timer &amp; reminders</h3><p>Fades out as you fall asleep and keeps playing with the screen locked. Gentle affirmation notifications through the day.</p></div>
+    <div class="card"><div class="ic">🔒</div><h3>Private by design</h3><p>No account and no tracking. Everything is stored on your phone.</p></div>
+  </div>
+
+  <h2>Grounded in research</h2>
+  <table>
+    <tr><td>Bold affirmations can backfire when they feel untrue (Wood et al., 2009)</td><td>Gentle "I am becoming…" mode</td></tr>
+    <tr><td>Talking to yourself by name helps under stress (Kross et al., 2014)</td><td>Name-based affirmations</td></tr>
+    <tr><td>Dreaming alone lowers effort; if-then plans raise follow-through (Oettingen, Gollwitzer)</td><td>Why · Obstacle · Plan for every goal</td></tr>
+    <tr><td>Binaural beats show small to moderate effects on anxiety (Garcia-Argibay, 2019)</td><td>Delta → Gamma presets</td></tr>
+    <tr><td>Subliminal effects are small and only work alongside goals you already hold (Karremans, 2006)</td><td>Audible &amp; whisper modes, and an honest science page</td></tr>
+    <tr><td>Habits take about 66 days to stick (Lally et al., 2010)</td><td>Streaks &amp; reminders</td></tr>
+  </table>
+
+  <h2 id="run">Run it on your iPhone</h2>
+  <ol class="steps">
+    <li>On a Mac, install <strong>Xcode 16</strong> or later from the App Store.</li>
+    <li>Download the repository and open <code>Aura.xcodeproj</code>.</li>
+    <li>Under <em>Signing &amp; Capabilities</em>, pick your Apple ID team and set a unique bundle ID.</li>
+    <li>Plug in your iPhone (iOS 17+), select it and press <strong>Run</strong>.</li>
+  </ol>
+
+  <footer>Aura · made with intention ✨</footer>
+</div>
+<script>
+  const lines = [
+    "I am confident, bold and unstoppable.",
+    "Money flows to me easily and abundantly.",
+    "I am becoming the person I want to be, day by day.",
+    "My body gets stronger every day.",
+    "I am calm, centered and at peace.",
+    "I am worthy of deep, healthy love.",
+    "I finish what I start."
+  ];
+  let i = 0; const q = document.getElementById("quote");
+  setInterval(() => { q.style.opacity = 0; setTimeout(() => { i = (i + 1) % lines.length; q.textContent = lines[i]; q.style.opacity = 1; }, 600); }, 4000);
+</script>
+</body>
+</html>
