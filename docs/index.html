@@ -2,104 +2,1106 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura: Affirmations &amp; Subliminals for iPhone</title>
-<meta name="description" content="Aura turns your goals into personal affirmations and subliminal audio sessions.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aura affirmations</title>
+<meta name="claude:search" content="Aura is an affirmation and subliminal web app. You describe your goals, it writes personal present-tense affirmations, then plays them under binaural beats, ocean, rain or noise, flashes them as a visual subliminal, and guides a daily ritual with breathing, gratitude and a mood journal. Dark night-sky look with rose accents, like a meditation or manifestation app.">
+<meta name="theme-color" content="#0d0b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aura">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Outfit:wght@400;500;600;700&display=swap">
 <style>
-  :root { --bg1:#0f0a24; --bg2:#240d38; --pink:#fa8cbf; --violet:#9473ff; --text:#f4eefe; --muted:#bdb2d6; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text);
-         background: linear-gradient(180deg, var(--bg1), var(--bg2)) fixed; line-height: 1.6; overflow-x: hidden; }
-  .glow { position: fixed; border-radius: 50%; filter: blur(120px); z-index: -1; opacity: .45; }
-  .g1 { width: 480px; height: 480px; background: var(--violet); top: -160px; left: -120px; }
-  .g2 { width: 420px; height: 420px; background: var(--pink); bottom: -160px; right: -120px; opacity: .3; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-  header { padding: 90px 0 60px; text-align: center; }
-  header img { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 20px 60px rgba(250,140,191,.35); }
-  h1 { font-family: "New York", Georgia, serif; font-size: clamp(44px, 8vw, 76px); font-weight: 600; margin-top: 24px; letter-spacing: -1px; }
-  .tag { font-size: 20px; color: var(--muted); max-width: 620px; margin: 12px auto 32px; }
-  .btn { display: inline-block; padding: 15px 30px; border-radius: 999px; font-weight: 600; text-decoration: none; color: #fff;
-         background: linear-gradient(135deg, var(--pink), var(--violet)); box-shadow: 0 10px 30px rgba(250,140,191,.35); margin: 6px; }
-  .btn.ghost { background: rgba(255,255,255,.08); box-shadow: none; border: 1px solid rgba(255,255,255,.15); }
-  .quote { font-family: Georgia, serif; font-size: clamp(22px, 3.4vw, 32px); text-align: center; margin: 30px auto 70px; max-width: 760px;
-           padding: 40px 30px; border-radius: 28px; background: linear-gradient(135deg, rgba(250,140,191,.25), rgba(148,115,255,.25));
-           border: 1px solid rgba(255,255,255,.15); min-height: 160px; display: flex; align-items: center; justify-content: center; transition: opacity .6s; }
-  h2 { font-family: Georgia, serif; font-size: 34px; font-weight: 600; text-align: center; margin-bottom: 30px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 80px; }
-  .card { padding: 24px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(10px); }
-  .card .ic { font-size: 28px; }
-  .card h3 { font-size: 18px; margin: 10px 0 6px; }
-  .card p { color: var(--muted); font-size: 15px; }
-  table { width: 100%; border-collapse: collapse; margin-bottom: 80px; font-size: 15px; }
-  td { padding: 14px 12px; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
-  td:first-child { color: var(--muted); width: 62%; }
-  .steps { counter-reset: s; list-style: none; max-width: 640px; margin: 0 auto 80px; }
-  .steps li { counter-increment: s; padding: 16px 16px 16px 60px; position: relative; margin-bottom: 12px; border-radius: 16px; background: rgba(255,255,255,.05); }
-  .steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 30px; height: 30px; border-radius: 50%;
-                      background: linear-gradient(135deg, var(--pink), var(--violet)); display: grid; place-items: center; font-weight: 700; }
-  code { background: rgba(255,255,255,.1); padding: 2px 6px; border-radius: 6px; font-size: 14px; }
-  footer { text-align: center; color: var(--muted); padding: 40px 0 60px; font-size: 14px; }
+:root{color-scheme:dark;--bg:#0d0b1f;--bg2:#17112e;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.11);--ink:#f4effc;--muted:#b3a9cc;--rose:#ff7aa8;--gold:#ffc857;--lav:#a99bff;--serif:"Fraunces",Georgia,serif;--sans:"Outfit",system-ui,-apple-system,sans-serif;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 15% 0%,rgba(169,155,255,.28),transparent 70%),radial-gradient(50% 40% at 100% 100%,rgba(255,122,168,.2),transparent 70%),var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:8px}
+input,textarea,select{font-size:16px;width:100%;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--rose)}
+textarea{resize:vertical;min-height:84px}
+select option{background:#1b1535}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--rose);height:32px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--rose)}
+h1,h2,h3{margin:0;font-weight:600}
+h1{font:600 clamp(32px,6vw,44px)/1.08 var(--serif)}
+h2{font:600 22px/1.2 var(--sans)}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.wrap{max-width:760px;margin:0 auto;padding:calc(18px + var(--safe-t)) 16px calc(110px + var(--safe-b))}
+.stack{display:grid;gap:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--rose);color:#2a0a18;font-weight:700;font-size:16px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.4;cursor:default}
+.soft{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.09);font-weight:600;font-size:15px}
+.soft.on{background:var(--rose);color:#2a0a18}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;background:rgba(255,255,255,.09)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
+.chip svg{width:14px;height:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips>*{flex:none;white-space:nowrap}
+.seg{display:flex;background:rgba(255,255,255,.07);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:40px;border-radius:10px;font-weight:600;font-size:14px;color:var(--muted)}
+.seg button.on{background:rgba(255,255,255,.16);color:var(--ink)}
+.label{font-size:14px;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between}
+svg.i.filled{fill:currentColor}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;padding:8px 6px calc(8px + var(--safe-b));background:rgba(13,11,31,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+nav.tabs button{flex:1;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);min-height:48px;padding-top:4px}
+nav.tabs button.on{color:var(--rose)}
+nav.tabs svg.i{width:23px;height:23px}
+/* affirmation card */
+.aff{position:relative;border-radius:28px;padding:22px;min-height:270px;display:flex;flex-direction:column;gap:14px;color:#fff;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.aff::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 100% 0%,rgba(255,255,255,.28),transparent 60%);pointer-events:none}
+.aff .txt{font:500 clamp(25px,5vw,32px)/1.22 var(--serif);flex:1;display:flex;align-items:center;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.aff .acts{display:flex;gap:10px;position:relative;z-index:1}
+.aff .acts button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.18)}
+/* streak */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:12px;color:var(--muted)}
+.dot{width:30px;height:30px;margin:0 auto 4px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#2a0a18}
+.dot.done{background:var(--rose)}
+.dot.today{box-shadow:0 0 0 2px var(--gold)}
+.flame{color:var(--gold)}
+.big{font:700 30px/1 var(--sans)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border-radius:22px;padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:#fff}
+.tile b{font-size:17px}
+.tile span{font-size:13px;opacity:.85}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.moods button{font-size:32px;min-height:56px;transition:transform .2s,opacity .2s}
+.moods button.dim{opacity:.35}
+.moods button.on{transform:scale(1.22)}
+/* list */
+.li{display:flex;gap:12px;padding:14px;border-radius:18px;background:var(--panel);border:1px solid var(--line);text-align:left;width:100%}
+.li .bar{width:5px;border-radius:3px;flex:none}
+.li .t{font:400 18px/1.35 var(--serif)}
+.li .m{font-size:13px;color:var(--muted);margin-top:4px}
+.li .heart{color:var(--rose);align-self:flex-start}
+/* overlay */
+.ov{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;display:flex;flex-direction:column;animation:fade .25s ease}
+.ov .bar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + var(--safe-t)) 16px 8px;position:sticky;top:0;z-index:2}
+.ov .body{flex:1;width:100%;max-width:640px;margin:0 auto;padding:8px 20px calc(30px + var(--safe-b));display:flex;flex-direction:column;gap:18px}
+.ov .center{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;text-align:center}
+.say{font:500 clamp(28px,6vw,38px)/1.2 var(--serif)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* breathing */
+.breath{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:10px auto;display:grid;place-items:center}
+.breath .orb{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--rose),#7b5cff 75%);transform:scale(.55);box-shadow:0 0 70px rgba(255,122,168,.45)}
+.breath .halo{position:absolute;inset:-8%;border-radius:50%;border:2px solid rgba(255,255,255,.15);transform:scale(.55)}
+.breath .lbl{position:relative;font:600 26px var(--serif)}
+/* studio */
+.play{width:148px;height:148px;border-radius:50%;background:var(--rose);color:#2a0a18;display:grid;place-items:center;margin:0 auto;position:relative;box-shadow:0 0 60px rgba(255,122,168,.45)}
+.play svg.i{width:54px;height:54px;fill:currentColor;stroke:none}
+.play.on::before,.play.on::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--rose);animation:ring 3s ease-out infinite}
+.play.on::after{animation-delay:1.5s}
+@keyframes ring{from{transform:scale(1);opacity:.7}to{transform:scale(1.7);opacity:0}}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.opt{min-height:66px;border-radius:16px;background:rgba(255,255,255,.07);display:grid;place-items:center;gap:4px;padding:8px;font-size:13px;font-weight:600}
+.opt.on{background:var(--rose);color:#2a0a18}
+.radio{display:flex;gap:10px;align-items:center;min-height:44px;width:100%;text-align:left}
+.radio .r{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);flex:none}
+.radio.on .r{border-color:var(--rose);background:radial-gradient(circle,var(--rose) 45%,transparent 50%)}
+.mini{position:fixed;left:12px;right:12px;bottom:calc(76px + var(--safe-b));z-index:19;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:rgba(36,28,66,.94);border:1px solid var(--line);backdrop-filter:blur(14px);max-width:736px;margin:0 auto}
+/* visual */
+#viscanvas{position:absolute;inset:0;width:100%;height:100%}
+.vistext{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;font:600 clamp(30px,7vw,46px)/1.2 var(--serif);pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+/* journal chart */
+.chart{position:relative;height:150px}
+.chart svg{width:100%;height:100%;display:block}
+/* onboarding */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.area{border-radius:18px;padding:14px;min-height:92px;text-align:left;background:rgba(255,255,255,.07);display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-weight:600;font-size:15px;color:#fff;position:relative}
+.area .ck{position:absolute;top:10px;right:10px;display:none}
+.area.on .ck{display:block}
+.progress{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;flex:1}
+.progress i{display:block;height:100%;background:var(--rose);transition:width .3s}
+.toast{position:fixed;left:50%;bottom:calc(140px + var(--safe-b));transform:translateX(-50%);z-index:60;background:#2b2250;border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:20px}
+.modal .card{max-width:400px;width:100%;background:#1b1535}
+.stat{background:rgba(255,255,255,.06);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sci h3{font-size:17px;margin-bottom:6px}
+.sci .tag{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,122,168,.2);color:var(--rose)}
+.meter{display:flex;gap:3px;justify-content:center;align-items:flex-end;height:36px}
+.meter i{width:6px;border-radius:3px;background:rgba(255,255,255,.12)}
+.meter i.on{background:var(--rose)}
+.rec{width:84px;height:84px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center}
+.rec i{display:block;width:66px;height:66px;border-radius:50%;background:#ff4d5e;transition:all .25s}
+.rec.on i{width:32px;height:32px;border-radius:8px}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="glow g1"></div><div class="glow g2"></div>
-<div class="wrap">
-  <header>
-    <img src="icon.png" alt="Aura app icon">
-    <h1>Aura</h1>
-    <p class="tag">Rewire your mind for the life you want. Affirmations and subliminals built from <em>your</em> goals, for iPhone.</p>
-    <a class="btn" href="https://github.com/fouzan09/aura-affirmations-ios-app">View the code on GitHub</a>
-    <a class="btn ghost" href="#run">Run it on your iPhone</a>
-  </header>
+<div id="app"><div class="wrap"><h1>Aura</h1><p class="muted">Loading your affirmations…</p></div></div>
+<nav class="tabs" id="tabs" hidden></nav>
+<div id="mini"></div>
+<div id="layer"></div>
 
-  <div class="quote" id="quote">I am confident, bold and unstoppable.</div>
-
-  <h2>Everything in one calm place</h2>
-  <div class="grid">
-    <div class="card"><div class="ic">🎯</div><h3>Built from your goals</h3><p>Describe goals in your own words. Aura rewrites them as present-tense affirmations, in bold and gentle versions, using your name.</p></div>
-    <div class="card"><div class="ic">🎧</div><h3>Subliminal studio</h3><p>Your affirmations sit under binaural beats, ocean, rain or noise. Choose subliminal, whisper or audible, and stack up to 3 voice layers.</p></div>
-    <div class="card"><div class="ic">🎙️</div><h3>Your own voice</h3><p>Record yourself reading your affirmations from a teleprompter and loop it as your subliminal.</p></div>
-    <div class="card"><div class="ic">👁️</div><h3>Visual subliminals</h3><p>A hypnotic animated screen that flashes your affirmations for a split second, or plays them as a slow slideshow.</p></div>
-    <div class="card"><div class="ic">☀️</div><h3>3-minute ritual</h3><p>Breathe, say 5 affirmations out loud, note what you're grateful for, set one intention. Keep your streak going.</p></div>
-    <div class="card"><div class="ic">🪞</div><h3>Mirror work</h3><p>Uses the front camera as a mirror with your affirmations on top, so you can say them to yourself.</p></div>
-    <div class="card"><div class="ic">📓</div><h3>Journal &amp; evidence log</h3><p>Mood chart, gratitude, and daily wins: real evidence that the new belief is true.</p></div>
-    <div class="card"><div class="ic">🌙</div><h3>Sleep timer &amp; reminders</h3><p>Fades out as you fall asleep and keeps playing with the screen locked. Gentle affirmation notifications through the day.</p></div>
-    <div class="card"><div class="ic">🔒</div><h3>Private by design</h3><p>No account and no tracking. Everything is stored on your phone.</p></div>
-  </div>
-
-  <h2>Grounded in research</h2>
-  <table>
-    <tr><td>Bold affirmations can backfire when they feel untrue (Wood et al., 2009)</td><td>Gentle "I am becoming…" mode</td></tr>
-    <tr><td>Talking to yourself by name helps under stress (Kross et al., 2014)</td><td>Name-based affirmations</td></tr>
-    <tr><td>Dreaming alone lowers effort; if-then plans raise follow-through (Oettingen, Gollwitzer)</td><td>Why · Obstacle · Plan for every goal</td></tr>
-    <tr><td>Binaural beats show small to moderate effects on anxiety (Garcia-Argibay, 2019)</td><td>Delta → Gamma presets</td></tr>
-    <tr><td>Subliminal effects are small and only work alongside goals you already hold (Karremans, 2006)</td><td>Audible &amp; whisper modes, and an honest science page</td></tr>
-    <tr><td>Habits take about 66 days to stick (Lally et al., 2010)</td><td>Streaks &amp; reminders</td></tr>
-  </table>
-
-  <h2 id="run">Run it on your iPhone</h2>
-  <ol class="steps">
-    <li>On a Mac, install <strong>Xcode 16</strong> or later from the App Store.</li>
-    <li>Download the repository and open <code>Aura.xcodeproj</code>.</li>
-    <li>Under <em>Signing &amp; Capabilities</em>, pick your Apple ID team and set a unique bundle ID.</li>
-    <li>Plug in your iPhone (iOS 17+), select it and press <strong>Run</strong>.</li>
-  </ol>
-
-  <footer>Aura · made with intention ✨</footer>
-</div>
 <script>
-  const lines = [
-    "I am confident, bold and unstoppable.",
-    "Money flows to me easily and abundantly.",
-    "I am becoming the person I want to be, day by day.",
-    "My body gets stronger every day.",
-    "I am calm, centered and at peace.",
-    "I am worthy of deep, healthy love.",
-    "I finish what I start."
-  ];
-  let i = 0; const q = document.getElementById("quote");
-  setInterval(() => { q.style.opacity = 0; setTimeout(() => { i = (i + 1) % lines.length; q.textContent = lines[i]; q.style.opacity = 1; }, 600); }, 4000);
+{
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
+const pad = n => String(n).padStart(2, "0");
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const fmt = t => { t = Math.max(0, Math.round(t)); return t >= 3600 ? `${Math.floor(t/3600)}:${pad(Math.floor(t%3600/60))}:${pad(t%60)}` : `${Math.floor(t/60)}:${pad(t%60)}`; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const ICONS = {
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  sparkles:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  wave:'<path d="M2 12h2M6 8v8M10 5v14M14 8v8M18 10v4M22 12h-2"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
+  speaker:'<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  x:'<path d="M18 6L6 18M6 6l12 12"/>',
+  left:'<path d="M15 18l-6-6 6-6"/>',
+  right:'<path d="M9 18l6-6-6-6"/>',
+  play:'<path d="M7 4l13 8-13 8z"/>',
+  stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  flame:'<path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/>',
+  headphones:'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/>',
+  eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
+  wind:'<path d="M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2M17.7 7.7A2.5 2.5 0 1 1 19.5 12H2"/>',
+  mirror:'<rect x="5" y="2" width="14" height="20" rx="7"/><path d="M9 7l3-2M9 11l6-4"/>',
+  check:'<path d="M20 6L9 17l-5-5"/>',
+  mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  cap:'<path d="M22 10L12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+  wand:'<path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/>',
+  // categories
+  wealth:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>',
+  career:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  health:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+  fitness:'<path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/>',
+  love:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
+  selfLove:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',
+  confidence:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  peace:'<path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10-1 9-4 17-9 17z"/><path d="M4 21c3-4 6-7 10-9"/>',
+  focus:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  spirituality:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  creativity:'<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><path d="M12 22a10 10 0 1 1 10-10c0 2-2 3-4 3h-2a2 2 0 0 0-1 3.7A2 2 0 0 1 12 22z"/>',
+  relationships:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 3.1a4 4 0 0 1 0 7.8M22 21a7 7 0 0 0-5-6.7"/>',
+  learning:'<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/>',
+  sleep:'<path d="M2 18V8M2 13h20v5M22 18v-3a4 4 0 0 0-4-4H10v2M6 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>'
+};
+const ic = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
+
+/* ---------- categories ---------- */
+const CATS = [
+  ["wealth","Wealth & Money","Wealth","Earn $10k a month from my business","#f9c74f","#e07a10"],
+  ["career","Career & Success","Career","Land a senior role at a top company","#5b9bff","#3346c9"],
+  ["health","Health & Healing","Health","Heal my gut and feel energetic","#4fe3b3","#13998a"],
+  ["fitness","Fitness & Body","Fitness","Lose 8 kg and build visible abs","#ff7459","#d6334d"],
+  ["love","Love & Romance","Love","Attract a loving, loyal partner","#ff73a6","#d63473"],
+  ["selfLove","Self-Love","Self-love","Fully accept and love myself","#f99ad8","#b066f2"],
+  ["confidence","Confidence","Confidence","Speak up confidently in meetings","#ffa733","#f25a33"],
+  ["peace","Calm & Anxiety Relief","Calm","Let go of anxiety and overthinking","#7fd9f2","#4d8cd9"],
+  ["focus","Focus & Discipline","Focus","Study 4 hours a day without my phone","#8cbfff","#7359f2"],
+  ["spirituality","Spirituality","Spirit","Meditate daily and feel connected","#b38cff","#5940bf"],
+  ["creativity","Creativity","Creativity","Finish and publish my first album","#ff8c73","#bf59f2"],
+  ["relationships","Friends & Family","Relationships","Build deeper bonds with my family","#f2b373","#e67380"],
+  ["learning","Studies & Learning","Learning","Ace my final exams","#73e68c","#33a699"],
+  ["sleep","Deep Sleep","Sleep","Fall asleep easily and wake refreshed","#6673f2","#262673"]
+].map(([id,t,s,ph,a,b]) => ({id,t,s,ph,a,b,grad:`linear-gradient(135deg,${a},${b})`}));
+const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
+const chip = (id, on = true) => `<span class="chip" style="background:${on ? CAT[id].grad : "rgba(255,255,255,.08)"}">${ic(id)}${esc(CAT[id].s)}</span>`;
+
+/* ---------- affirmation engine (port of the iOS AffirmationEngine) ---------- */
+const PREFIXES = ["i would really like to ","i would like to ","i'd like to ","i am going to ","i'm going to ","i really want to ","my goal is to ","my dream is to ","i want to ","i need to ","i wish to ","i hope to ","i plan to ","i will ","i'll ","i wanna ","i gotta ","i must ","i should ","i want ","i need ","to "];
+const VERBS = new Set("earn make get become be lose gain build start find buy launch grow run write learn travel save pay quit stop move finish graduate land create feel sleep wake meditate read eat drink exercise work live have attract meet marry heal improve master speak play win reach hit achieve own open publish release sell close pass study train walk love trust believe practice practise design visit look stay keep overcome let forgive manifest scale double triple retire invest afford hire go do see apply join perform record complete develop lead inspire help support raise drop cut tone prioritize prioritise focus deepen connect express accept embrace enjoy glow clear fix ace crack score top qualify transform rebuild reconnect recover bulk shred fall stand show take give spend sing dance draw paint code ship cook date attend beat break free lift bench squat deadlift swim cycle climb relax calm breathe pray journal begin".split(" "));
+const IRR = {be:"being",see:"seeing",lie:"lying",die:"dying",tie:"tying",run:"running",get:"getting",win:"winning",stop:"stopping",sit:"sitting",put:"putting",set:"setting",begin:"beginning",swim:"swimming",plan:"planning",shop:"shopping",quit:"quitting",hit:"hitting",cut:"cutting",let:"letting",forget:"forgetting",admit:"admitting",jog:"jogging",chat:"chatting",skip:"skipping",drop:"dropping",slim:"slimming",grab:"grabbing",top:"topping",ace:"acing",free:"freeing",agree:"agreeing",flee:"fleeing",shred:"shredding",rob:"robbing",dig:"digging"};
+const clean = s => { let t = String(s || "").trim(); while (t && ".!?,;:".includes(t.slice(-1))) t = t.slice(0, -1); return t; };
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const lowerFirst = s => { if (!s) return s; if (/^I(\s|'|$)/.test(s)) return s; if (s.length > 1 && /[A-Z]/.test(s[1])) return s; return s[0].toLowerCase() + s.slice(1); };
+const stripPre = s => { let t = s, changed = true; while (changed) { changed = false; const l = t.toLowerCase(); for (const p of PREFIXES) if (l.startsWith(p)) { t = t.slice(p.length); changed = true; break; } } return t; };
+const gerund = v => IRR[v] || (v.endsWith("ie") ? v.slice(0, -2) + "ying" : /(ee|ye|oe)$/.test(v) ? v + "ing" : (v.endsWith("e") && v.length > 2) ? v.slice(0, -1) + "ing" : v + "ing");
+const SECOND = {my:"your",me:"you",myself:"yourself",mine:"yours",i:"you","i'm":"you're",am:"are",our:"your",we:"you",ourselves:"yourselves"};
+const second = s => s.split(" ").map(w => SECOND[w.toLowerCase()] || w).join(" ");
+function parse(raw) {
+  let s = clean(raw); const l = s.toLowerCase();
+  if (l.startsWith("i am ")) s = "be " + s.slice(5); else if (l.startsWith("i'm ")) s = "be " + s.slice(4);
+  s = stripPre(s);
+  if (s.toLowerCase().startsWith("i ")) s = s.slice(2);
+  s = lowerFirst(s);
+  const words = s.split(" ").filter(Boolean);
+  if (!words.length) return {base:""};
+  const first = words[0].toLowerCase(), rest = words.slice(1).join(" ");
+  if ((first === "become" || first === "be") && rest) return {verb:true, base:s, ger:"becoming " + rest, target:rest};
+  if (VERBS.has(first)) return {verb:true, base:s, ger:words.map((w, i) => (i === 0 || (words[i - 1].toLowerCase() === "and" && VERBS.has(w.toLowerCase()))) ? gerund(w.toLowerCase()) : w).join(" ")};
+  return {verb:false, base:s, ger:s};
+}
+function genGoal(g, name) {
+  const p = parse(g.text); if (!p.base) return [];
+  const fn = (name || "").trim().split(" ")[0];
+  let bold = [], bridge = [];
+  if (p.target) {
+    const t = p.target;
+    bold = [`I am ${t}.`, `I think, speak and act as someone who is ${t}.`, `Being ${t} comes naturally to me.`, `Everyone around me can see that I am ${t}.`, `I fully embody the version of me who is ${t}.`];
+    bridge = [`I am becoming ${t}, day by day.`, `I am open to seeing myself as ${t}.`, `Every choice I make today helps me become ${t}.`, `It is safe for me to become ${t}.`];
+    if (fn) { bold.push(`${fn}, you are ${second(t)}.`); bridge.push(`${fn}, you are allowed to become ${second(t)}.`); }
+  } else if (p.verb) {
+    const v = p.base, ger = p.ger;
+    bold = [`I ${v} with ease and confidence.`, `It feels completely natural for me to ${v}.`, `I have everything I need to ${v}.`, `Every day I am ${ger}, and it feels amazing.`, `I was made to ${v}.`, `Life is conspiring to help me ${v}.`, `I celebrate myself for ${ger}.`, `I am already the person who can ${v}.`];
+    bridge = [`I am open to ${ger}.`, `I am learning how to ${v}, one step at a time.`, `Each small action brings me closer to ${ger}.`, `I give myself permission to ${v}.`, `It is possible for me to ${v}, and I'm proving it.`];
+    if (fn) { bold.push(`${fn}, you are capable of ${second(ger)}.`); bridge.push(`${fn}, you are allowed to ${second(v)}. Keep going.`); }
+  } else {
+    const n = p.base;
+    bold = [`${cap(n)} flows into my life with ease.`, `I am worthy of ${n}.`, `I welcome ${n} into my life right now.`, `I am so grateful that ${n} is part of my reality.`, `I deserve ${n}, and I receive it fully.`, `${cap(n)} is already mine.`];
+    bridge = [`I am open to receiving ${n}.`, `I am becoming the person who has ${n}.`, `Every day I take a step toward ${n}.`, `It is safe for me to want ${n}.`];
+    if (fn) bold.push(`${fn}, you deserve ${second(n)}.`);
+  }
+  const why = clean(g.why), ob = clean(g.obstacle), pl = clean(g.plan);
+  if (why) { bold.push(`I stay committed because ${lowerFirst(why)}.`); bridge.push(`When it gets hard, I remember why this matters: ${lowerFirst(why)}.`); }
+  if (ob && pl) bold.push(`When ${lowerFirst(ob)}, I ${lowerFirst(stripPre(pl))}.`);
+  return [...bold.map(t => mk(t, g.cat, "bold", g.id)), ...bridge.map(t => mk(t, g.cat, "bridge", g.id))];
+}
+const mk = (text, cat, tone, goalId = null, extra = {}) => ({id:uid(), text, cat, tone, goalId, fav:false, mine:false, at:Date.now(), ...extra});
+const BANK = {
+  wealth:[["Money flows to me easily and abundantly.","I am a magnet for wealth and opportunity.","I deserve to be wealthy and I accept it fully.","My income grows every single month.","I make smart, confident decisions with money.","Wealth is my natural state.","I create value, and value returns to me multiplied.","I am financially free."],["I am open to new streams of income.","I am learning to feel safe with money.","Every day I'm building a healthier relationship with money.","I am releasing old beliefs that kept me small."]],
+  career:[["I am excellent at what I do.","Opportunities find me because I show up fully.","I am recognized and rewarded for my work.","I lead with confidence and clarity.","My work makes a real impact.","I attract the perfect career opportunities.","Success is my natural direction."],["I am growing my skills every single day.","I am open to bigger roles and bigger challenges.","Each project makes me better at what I do."]],
+  health:[["My body is healing, strong and full of energy.","Every cell in my body vibrates with health.","I treat my body with love and respect.","I am vibrant, energetic and alive.","I choose foods that nourish me.","My immune system is powerful."],["My body knows how to heal, and I support it.","I am listening to what my body needs.","Each healthy choice adds up."]],
+  fitness:[["I am strong, fit and powerful.","I love moving my body.","My body gets stronger every day.","I never skip on my future self.","Discipline is my superpower.","I am proud of the body I'm building."],["Every workout is a vote for the person I'm becoming.","I'm learning to enjoy the process.","Showing up is enough today."]],
+  love:[["I am worthy of deep, healthy love.","Love flows to me and through me.","I attract a partner who cherishes me.","I am magnetic, warm and lovable.","My relationship is built on trust and joy.","I give and receive love freely."],["I am open to love in all its forms.","My heart is healing and opening.","I am becoming someone who feels safe being loved."]],
+  selfLove:[["I love and accept myself completely.","I am proud of who I am becoming.","I am beautiful inside and out.","My worth is not up for debate.","I speak to myself with kindness."],["I am learning to be my own best friend.","I forgive myself and keep growing.","I am allowed to take up space."]],
+  confidence:[["I am confident, bold and unstoppable.","I walk into every room with confidence.","My voice matters and I use it.","I believe in myself completely.","I radiate self-assurance.","Fear does not control me. I act anyway."],["I am growing more confident with every step.","It's okay to feel nervous and still go for it.","Every time I speak up, it gets easier."]],
+  peace:[["I am calm, centered and at peace.","I release what I cannot control.","My mind is clear and quiet.","I am safe in this moment.","Peace is my default state."],["I can slow down and breathe.","This feeling will pass, and I am okay.","I am learning to let thoughts come and go.","With each breath, I soften a little more."]],
+  focus:[["I am laser-focused on what matters.","I do the hard things first.","My discipline is stronger than my distractions.","I finish what I start.","Deep work comes easily to me."],["I gently bring my attention back.","Every focused minute counts.","I am building my focus like a muscle."]],
+  spirituality:[["I am connected to something greater than myself.","I am guided, protected and supported.","My intuition is clear and trustworthy.","I live in alignment with my highest self.","Gratitude fills my heart."],["I am open to signs and synchronicities.","I am deepening my connection every day.","I trust the timing of my life."]],
+  creativity:[["Ideas flow through me effortlessly.","I am a powerful creator.","My creativity is endless.","I share my work boldly with the world.","I finish and release my creations."],["I give myself permission to create imperfectly.","I show up for my craft, even in small ways.","Inspiration finds me when I'm working."]],
+  relationships:[["I attract kind, supportive people.","My relationships are loving and genuine.","I communicate with honesty and care.","I am a great friend, and great friends surround me."],["I am open to deeper connection.","I am learning to set healthy boundaries.","I am letting the right people in."]],
+  learning:[["I learn quickly and remember easily.","My mind is sharp and absorbent.","I am smart and capable.","Exams are my chance to shine.","I enjoy learning new things."],["I understand more every day.","Mistakes help me learn faster.","I am getting better with every study session."]],
+  sleep:[["I fall asleep easily and sleep deeply.","My body knows how to rest.","I wake up refreshed and full of energy.","My mind is calm and ready for sleep."],["I am letting go of today.","It is safe to rest now.","With each breath, I sink deeper into relaxation."]]
+};
+const UNIVERSAL = [["I am enough, exactly as I am.","I am the author of my life.","I trust myself to make good decisions.","My potential is limitless."],["I am allowed to grow at my own pace.","I choose progress over perfection.","Today I keep one small promise to myself."]];
+const bank = cat => { const [b, r] = BANK[cat]; return [...b.map(t => mk(t, cat, "bold")), ...r.map(t => mk(t, cat, "bridge"))]; };
+function genAll(goals, name) {
+  const out = [], seen = new Set();
+  const add = a => { const k = a.text.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(a); } };
+  goals.forEach(g => genGoal(g, name).forEach(add));
+  CATS.forEach(c => { if (goals.some(g => g.cat === c.id)) bank(c.id).forEach(add); });
+  UNIVERSAL[0].forEach(t => add(mk(t, "selfLove", "bold"))); UNIVERSAL[1].forEach(t => add(mk(t, "selfLove", "bridge")));
+  return out;
+}
+function polish(raw) {
+  let s = String(raw || "").trim();
+  const swaps = [["I will be ","I am "],["I'll be ","I am "],["I want to be ","I am "],["I'm going to be ","I am "],["I am going to be ","I am "],["I hope to be ","I am "],["I will ","I "],["I'll ","I "],["I want to ","I "],["I'm going to ","I "],["I am going to ","I "],["I hope to ","I "],["I wish I was ","I am "],["I wish I were ","I am "],["I try to ","I "],["I'm trying to ","I "]];
+  for (const [a, b] of swaps) { const i = s.toLowerCase().indexOf(a.toLowerCase()); if (i >= 0) s = s.slice(0, i) + b + s.slice(i + a.length); }
+  if (s) s = cap(s);
+  if (s && !".!?".includes(s.slice(-1))) s += ".";
+  return s;
+}
+const NEG = ["not","don't","never","no","stop","won't","can't","quit","lose","hate","afraid","fear"];
+const hasNeg = s => String(s).toLowerCase().split(/[^a-z']+/).some(w => NEG.includes(w));
+
+/* ---------- state & storage ---------- */
+const DEF_STUDIO = {sound:"binaural", wave:"alpha", mode:"subliminal", vvol:0.12, bvol:0.5, layers:1, dur:20, own:false, src:"all", cat:"confidence", rate:0.9, pitch:1};
+const DEF = () => ({v:1, updatedAt:0, name:"", onboarded:false, goals:[], affs:[], journal:[], days:[], tone:"mixed", voice:"", rate:0.95, read:0, minutes:0, best:0, studio:{...DEF_STUDIO}, draft:null});
+const KEY = "aura-state-v1";
+const fix = j => { const d = Object.assign(DEF(), j || {}); d.studio = Object.assign({...DEF_STUDIO}, d.studio || {}); return d; };
+let S = DEF();
+try { const raw = localStorage.getItem(KEY); if (raw) S = fix(JSON.parse(raw)); } catch (e) {}
+let cloudRef = null, cloudBusy = false, cloudAgain = false, cloudTimer = 0;
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { S.updatedAt = Date.now(); persist(); clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudSave, 1500); }
+async function cloudSave() {
+  if (!cloudRef) return;
+  if (cloudBusy) { cloudAgain = true; return; }
+  cloudBusy = true;
+  try { await cloudRef.set({json: JSON.stringify(S), updatedAt: S.updatedAt}); } catch (e) {}
+  cloudBusy = false;
+  if (cloudAgain) { cloudAgain = false; cloudSave(); }
+}
+// Sync to the viewer's Claude account when opened as a claude.ai artifact.
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    const ref = db.doc("data/users/" + id + "/aura");
+    let snap = await ref.get();
+    if (snap.metadata && snap.metadata.fromCache) { await sleep(2500); snap = await ref.get(); if (snap.metadata && snap.metadata.fromCache) return; }
+    const d = snap.exists ? snap.data() : null;
+    if (d && d.json && (d.updatedAt || 0) > (S.updatedAt || 0)) { S = fix(JSON.parse(d.json)); persist(); render(); }
+    cloudRef = ref;
+    if ((S.updatedAt || 0) > ((d && d.updatedAt) || 0)) cloudSave();
+  } catch (e) {}
+})();
+
+const visible = () => S.affs.filter(a => a.mine || a.fav || S.tone === "mixed" || (S.tone === "gentle" ? a.tone === "bridge" : a.tone === "bold"));
+const favs = () => S.affs.filter(a => a.fav);
+const dayNum = () => Math.floor((new Date(dayKey() + "T12:00:00")).getTime() / 864e5);
+function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+function shuffle(arr, r = Math.random) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function affOfDay() { const v = visible(); const pool = v.filter(a => a.goalId || a.mine || a.fav); const l = pool.length ? pool : v; return l.length ? l[dayNum() % l.length] : null; }
+function deck(n = 5) {
+  const v = visible(); if (!v.length) return [];
+  const r = rng(dayNum());
+  const f = shuffle(v.filter(a => a.fav), r), g = shuffle(v.filter(a => !a.fav && a.goalId), r), o = shuffle(v.filter(a => !a.fav && !a.goalId), r);
+  let d = [...f.slice(0, 2)]; d = d.concat(g.slice(0, Math.max(0, n - d.length - 1))); d = d.concat(o.slice(0, Math.max(0, n - d.length)));
+  if (d.length < n) d = d.concat(g.slice(n).slice(0, n - d.length));
+  return d.slice(0, n);
+}
+const practiced = () => S.days.includes(dayKey());
+function streak() { const set = new Set(S.days); let d = new Date(); if (!set.has(dayKey(d))) d = addDays(d, -1); let n = 0; while (set.has(dayKey(d))) { n++; d = addDays(d, -1); } return n; }
+function markDay() { const k = dayKey(); if (!S.days.includes(k)) { S.days.push(k); S.best = Math.max(S.best, streak()); save(); } }
+function todayEntry(create) { let e = S.journal.find(x => x.date === dayKey()); if (!e && create) { e = {id:uid(), date:dayKey(), mood:null, grat:[], wins:"", intent:"", note:"", at:Date.now()}; S.journal.unshift(e); } return e; }
+function script(st = S.studio) {
+  let l;
+  if (st.src === "favs") l = favs(); else if (st.src === "mine") l = S.affs.filter(a => a.mine); else if (st.src === "cat") l = visible().filter(a => a.cat === st.cat); else l = visible();
+  return l.map(a => a.text);
+}
+function regenerate() {
+  const keep = S.affs.filter(a => a.mine || a.fav), kt = new Set(keep.map(a => a.text.toLowerCase()));
+  S.affs = keep.concat(genAll(S.goals, S.name).filter(a => !kt.has(a.text.toLowerCase()))); save();
+}
+function addGoal(g) {
+  const had = S.goals.some(x => x.cat === g.cat); S.goals.push(g);
+  const ex = new Set(S.affs.map(a => a.text.toLowerCase()));
+  let n = genGoal(g, S.name); if (!had) n = n.concat(bank(g.cat));
+  S.affs = S.affs.concat(n.filter(a => !ex.has(a.text.toLowerCase()))); save();
+}
+function updateGoal(g) {
+  const i = S.goals.findIndex(x => x.id === g.id); if (i < 0) return;
+  if (g.achieved && !S.goals[i].achieved) g.achievedAt = Date.now();
+  S.goals[i] = g;
+  S.affs = S.affs.filter(a => !(a.goalId === g.id && !a.fav && !a.mine));
+  const ex = new Set(S.affs.map(a => a.text.toLowerCase()));
+  S.affs = S.affs.concat(genGoal(g, S.name).filter(a => !ex.has(a.text.toLowerCase()))); save();
+}
+function deleteGoal(id) { S.goals = S.goals.filter(g => g.id !== id); S.affs = S.affs.filter(a => !(a.goalId === id && !a.fav && !a.mine)); save(); }
+function toggleFav(id) { const a = S.affs.find(x => x.id === id); if (a) { a.fav = !a.fav; save(); } }
+
+/* ---------- speech ---------- */
+const synth = window.speechSynthesis;
+let voices = [];
+const loadVoices = () => { try { voices = synth.getVoices().filter(v => /^en/i.test(v.lang)); } catch (e) {} };
+if (synth) { loadVoices(); synth.onvoiceschanged = () => { loadVoices(); if (tab === "me" && !$("#layer").innerHTML) render(); }; }
+const pickVoice = () => voices.find(v => v.voiceURI === S.voice) || voices.find(v => /natural|premium|enhanced|samantha|google us/i.test(v.name)) || voices[0] || null;
+let speakingId = null;
+function speak(text, opts = {}) {
+  if (!synth) { toast("Speech isn't supported in this browser"); return; }
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const v = pickVoice(); if (v) u.voice = v;
+  u.rate = opts.rate ?? S.rate; u.pitch = opts.pitch ?? 1; u.volume = opts.volume ?? 1;
+  u.onend = () => { speakingId = null; opts.onend && opts.onend(); refreshSpeakIcons(); };
+  u.onerror = () => { speakingId = null; refreshSpeakIcons(); };
+  speakingId = opts.id || null;
+  synth.speak(u); refreshSpeakIcons();
+}
+function stopSpeak() { if (synth) synth.cancel(); speakingId = null; refreshSpeakIcons(); }
+function refreshSpeakIcons() { document.querySelectorAll("[data-speak]").forEach(b => { b.innerHTML = ic(speakingId === b.dataset.speak ? "stop" : "speaker"); }); }
+
+/* ---------- IndexedDB for the voice recording ---------- */
+function idb() { return new Promise((res, rej) => { try { const r = indexedDB.open("aura", 1); r.onupgradeneeded = () => r.result.createObjectStore("files"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); }
+async function idbGet(k) { try { const db = await idb(); return await new Promise(r => { const q = db.transaction("files").objectStore("files").get(k); q.onsuccess = () => r(q.result || null); q.onerror = () => r(null); }); } catch (e) { return null; } }
+async function idbSet(k, v) { try { const db = await idb(); await new Promise(r => { const t = db.transaction("files", "readwrite"); v == null ? t.objectStore("files").delete(k) : t.objectStore("files").put(v, k); t.oncomplete = r; t.onerror = r; }); } catch (e) {} }
+let myVoice = null; // {blob, dur}
+idbGet("voice").then(v => { if (v) myVoice = v; });
+
+/* ---------- audio engine ---------- */
+const WAVES = {delta:[2,"Delta","Deep sleep · 2 Hz",136.1], theta:[6,"Theta","Meditation & visualization · 6 Hz",136.1], alpha:[10,"Alpha","Relaxed reprogramming · 10 Hz",200], beta:[18,"Beta","Alert focus · 18 Hz",250], gamma:[40,"Gamma","Peak concentration · 40 Hz",250]};
+const SOUNDS = [["binaural","Binaural","headphones"],["pink","Pink noise","wave"],["brown","Brown noise","wave"],["ocean","Ocean","peace"],["rain","Rain","sleep"],["silence","Voice only","speaker"]];
+const MODES = {subliminal:[0.12,"Voice sits just under the soundscape, barely perceptible."], whisper:[0.35,"Softly audible beneath the background."], audible:[1,"Clear affirmation loop you can repeat along with."]};
+const A = {
+  ctx:null, master:null, bed:null, vgain:null, bedNodes:[], voiceNodes:[], playing:false, busy:false, t0:0, dur:0, timer:0, idx:0, lines:[], title:"", oscL:null, oscR:null, noiseCache:{},
+  ensure() { if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; this.ctx = new C(); this.master = this.ctx.createGain(); this.master.connect(this.ctx.destination); } if (this.ctx.state === "suspended") this.ctx.resume(); return this.ctx; },
+  noise(kind) {
+    if (this.noiseCache[kind]) return this.noiseCache[kind];
+    const c = this.ctx, sr = c.sampleRate, n = sr * 12, b = c.createBuffer(2, n, sr);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = b.getChannelData(ch); let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,br=0,lp=0,env=0;
+      for (let i = 0; i < n; i++) {
+        const w = Math.random() * 2 - 1;
+        if (kind === "pink") { b0=.99886*b0+w*.0555179; b1=.99332*b1+w*.0750759; b2=.969*b2+w*.153852; b3=.8665*b3+w*.3104856; b4=.55*b4+w*.5329522; b5=-.7616*b5-w*.016898; d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11; b6=w*.115926; }
+        else if (kind === "brown") { br=(br+.02*w)/1.02; d[i]=br*3.2; }
+        else { lp+=.35*(w-lp); if (Math.random()>.9993) env=1; env*=.993; d[i]=lp*.45+(Math.random()*2-1)*env*.5; }
+      }
+      const f = Math.floor(sr * .05); for (let i = 0; i < f; i++) { const g = i / f; d[i] *= g; d[n-1-i] *= g; }
+    }
+    return (this.noiseCache[kind] = b);
+  },
+  loopSrc(buf) { const s = this.ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.start(); this.bedNodes.push(s); return s; },
+  buildBed(st) {
+    this.bedNodes.forEach(n => { try { n.stop && n.stop(); n.disconnect(); } catch (e) {} });
+    this.bedNodes = []; this.oscL = this.oscR = null;
+    const c = this.ctx, bed = this.bed;
+    if (st.sound === "binaural") {
+      const [beat, , , car] = WAVES[st.wave], m = c.createChannelMerger(2), gl = c.createGain(), gr = c.createGain();
+      gl.gain.value = gr.gain.value = .3;
+      const l = c.createOscillator(), r = c.createOscillator(); l.frequency.value = car; r.frequency.value = car + beat;
+      l.connect(gl); r.connect(gr); gl.connect(m, 0, 0); gr.connect(m, 0, 1); m.connect(bed); l.start(); r.start();
+      const pk = this.loopSrc(this.noise("pink")), pg = c.createGain(); pg.gain.value = .12; pk.connect(pg); pg.connect(bed);
+      this.bedNodes.push(l, r, m, gl, gr, pg); this.oscL = l; this.oscR = r;
+    } else if (st.sound === "pink" || st.sound === "brown" || st.sound === "rain") {
+      this.loopSrc(this.noise(st.sound)).connect(bed);
+    } else if (st.sound === "ocean") {
+      const s = this.loopSrc(this.noise("brown")), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+      g.gain.value = .55; lfo.frequency.value = .11; lg.gain.value = .45; lfo.connect(lg); lg.connect(g.gain); s.connect(g); g.connect(bed); lfo.start();
+      this.bedNodes.push(g, lfo, lg);
+    }
+  },
+  async start(st, lines, title) {
+    if (this.busy) return; this.busy = true;
+    this.stop(true);
+    this.ensure();
+    const c = this.ctx;
+    this.master.gain.cancelScheduledValues(c.currentTime); this.master.gain.setValueAtTime(1, c.currentTime);
+    this.bed = c.createGain(); this.bed.gain.value = st.bvol; this.bed.connect(this.master);
+    this.vgain = c.createGain(); this.vgain.gain.value = st.vvol; this.vgain.connect(this.master);
+    this.buildBed(st);
+    this.lines = lines; this.idx = 0; this.title = title; this.st = st;
+    if (st.own && myVoice) {
+      try {
+        const buf = await c.decodeAudioData(await myVoice.blob.arrayBuffer());
+        const L = Math.max(1, Math.min(3, st.layers)), pans = L === 1 ? [0] : L === 2 ? [-.5, .5] : [-.7, .7, 0];
+        for (let i = 0; i < L; i++) {
+          const s = c.createBufferSource(); s.buffer = buf; s.loop = true;
+          const p = c.createStereoPanner ? c.createStereoPanner() : null;
+          if (p) { p.pan.value = pans[i]; s.connect(p); p.connect(this.vgain); } else s.connect(this.vgain);
+          s.start(0, buf.duration * i / L); this.voiceNodes.push(s);
+        }
+      } catch (e) { toast("Couldn't play your recording, using the AI voice"); st = {...st, own:false}; this.st = st; }
+    }
+    this.playing = true; this.busy = false;
+    this.t0 = c.currentTime; this.dur = st.dur > 0 ? st.dur * 60 : 0;
+    if (this.dur) { const end = this.t0 + this.dur; this.master.gain.setValueAtTime(1, Math.max(this.t0, end - 12)); this.master.gain.linearRampToValueAtTime(0.0001, end); }
+    if (!(st.own && myVoice) && lines.length) this.speakNext();
+    clearInterval(this.timer); this.timer = setInterval(() => this.tick(), 1000);
+    try { if ("mediaSession" in navigator) { navigator.mediaSession.metadata = new MediaMetadata({title, artist:"Aura"}); navigator.mediaSession.setActionHandler("pause", () => this.stop()); navigator.mediaSession.setActionHandler("stop", () => this.stop()); } } catch (e) {}
+    paintPlayer();
+  },
+  speakNext() {
+    if (!this.playing || !synth || !this.lines.length) return;
+    const st = this.st, u = new SpeechSynthesisUtterance(this.lines[this.idx % this.lines.length]); this.idx++;
+    const v = pickVoice(); if (v) u.voice = v;
+    u.rate = st.rate; u.pitch = st.pitch;
+    const left = this.dur ? this.dur - this.elapsed() : 99;
+    u.volume = Math.max(0, Math.min(1, st.vvol * (left < 12 ? left / 12 : 1)));
+    u.onend = u.onerror = () => { if (this.playing) this.speakTimer = setTimeout(() => this.speakNext(), 600); };
+    synth.speak(u);
+  },
+  elapsed() { return this.ctx && this.playing ? this.ctx.currentTime - this.t0 : 0; },
+  tick() {
+    if (!this.playing) return;
+    if (this.dur && this.elapsed() >= this.dur) { this.stop(); return; }
+    paintPlayer(true);
+  },
+  stop(silent) {
+    const was = this.playing, secs = this.elapsed();
+    this.playing = false; clearInterval(this.timer); clearTimeout(this.speakTimer);
+    if (synth) synth.cancel();
+    this.voiceNodes.forEach(n => { try { n.stop(); n.disconnect(); } catch (e) {} }); this.voiceNodes = [];
+    this.bedNodes.forEach(n => { try { n.stop && n.stop(); n.disconnect(); } catch (e) {} }); this.bedNodes = [];
+    try { this.bed && this.bed.disconnect(); this.vgain && this.vgain.disconnect(); } catch (e) {}
+    if (was && secs > 5) { S.minutes += secs / 60; if (secs >= 60) markDay(); save(); }
+    if (!silent) paintPlayer();
+  },
+  setBed(v) { if (this.bed) this.bed.gain.value = v; },
+  setVoice(v) { if (this.vgain) this.vgain.gain.value = v; if (this.st) this.st.vvol = v; },
+  setSound(st) { if (this.playing) { this.st.sound = st.sound; this.buildBed(st); } },
+  setWave(w) { if (this.st) this.st.wave = w; if (this.oscL) { const [beat, , , car] = WAVES[w]; this.oscL.frequency.value = car; this.oscR.frequency.value = car + beat; } }
+};
+
+/* ---------- UI plumbing ---------- */
+let tab = "today";
+const TABS = [["today","Today","sun"],["library","Affirmations","sparkles"],["studio","Subliminals","wave"],["journal","Journal","book"],["me","Me","user"]];
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast("Copied"); } catch (e) { toast("Couldn't copy"); } }
+function confirmBox(msg, yes, onYes) {
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="card stack"><p>${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button class="soft" data-no>Cancel</button><button class="btn" data-yes>${esc(yes)}</button></div></div>`;
+  m.addEventListener("click", e => { if (e.target.closest("[data-yes]")) { m.remove(); onYes(); } else if (e.target.closest("[data-no]") || e.target === m) m.remove(); });
+  document.body.appendChild(m);
+}
+let closeHook = null;
+function openLayer(html, onClose) { closeLayer(); $("#layer").innerHTML = `<div class="ov">${html}</div>`; closeHook = onClose || null; document.body.style.overflow = "hidden"; }
+function closeLayer() { if (closeHook) { const h = closeHook; closeHook = null; h(); } $("#layer").innerHTML = ""; document.body.style.overflow = ""; }
+const topBar = (title = "", left = "") => `<div class="bar-top">${left || "<span style='width:44px'></span>"}<b class="small muted">${esc(title)}</b><button class="icon-btn" data-act="close" aria-label="Close">${ic("x")}</button></div>`;
+
+function render() {
+  if (!S.onboarded) { $("#tabs").hidden = true; renderOnboarding(); return; }
+  $("#tabs").hidden = false;
+  $("#tabs").innerHTML = TABS.map(([id, l, i]) => `<button class="${tab === id ? "on" : ""}" data-tab="${id}">${ic(i)}<span>${l}</span></button>`).join("");
+  const V = {today:vToday, library:vLibrary, studio:vStudio, journal:vJournal, me:vMe}[tab];
+  $("#app").innerHTML = `<div class="wrap">${V()}</div>`;
+  if (tab === "library") paintList();
+  if (tab === "journal") drawChart();
+  paintPlayer();
+}
+function paintPlayer(tickOnly) {
+  const m = $("#mini");
+  const t = A.playing ? (A.dur ? fmt(A.dur - A.elapsed()) + " left" : "Looping · " + fmt(A.elapsed())) : "";
+  if (tab === "studio" && S.onboarded) {
+    m.innerHTML = "";
+    const st = $("#pstat"); if (st) st.textContent = A.playing ? t : statusLine();
+    const pb = $("#playbtn"); if (pb && !tickOnly) { pb.classList.toggle("on", A.playing); pb.innerHTML = ic(A.playing ? "stop" : "play"); }
+    return;
+  }
+  if (!A.playing || !S.onboarded) { m.innerHTML = ""; return; }
+  if (tickOnly && $("#minit")) { $("#minit").textContent = t; return; }
+  m.innerHTML = `<div class="mini"><span style="color:var(--rose)">${ic("wave")}</span><div style="flex:1"><b class="small">${esc(A.title)}</b><div class="small muted" id="minit">${t}</div></div><button class="soft" data-tab="studio">Open</button><button class="icon-btn" data-act="pstop" aria-label="Stop">${ic("stop")}</button></div>`;
+}
+
+/* ---------- onboarding ---------- */
+function draft() { if (!S.draft) S.draft = {step:0, name:"", cats:[], goals:{}, why:{}, ob:{}, plan:{}, tone:"mixed"}; return S.draft; }
+const STEPS = 6;
+function renderOnboarding() {
+  const d = draft(), s = d.step;
+  const head = s > 0 && s < 6 ? `<div class="row" style="margin-bottom:20px"><button class="icon-btn" data-ob="back" aria-label="Back">${ic("left")}</button><div class="progress"><i style="width:${s / (STEPS - 1) * 100}%"></i></div><span class="small muted">${s}/${STEPS - 1}</span></div>` : "";
+  let body = "";
+  if (s === 0) body = `<div class="stack" style="min-height:80vh;align-content:center;text-align:center;gap:22px">
+      <img src="icon.png" alt="" width="112" height="112" style="margin:0 auto;border-radius:26px;box-shadow:0 18px 60px rgba(255,122,168,.35)" onerror="this.remove()">
+      <h1 style="font-size:52px">Aura</h1>
+      <p class="muted" style="font-size:18px">Rewire your mind for the life you want. Affirmations and subliminals built from your goals.</p>
+      <button class="btn block" data-ob="next">Let's begin</button></div>`;
+  else if (s === 1) body = obStep("What should we call you?", "Hearing your own name makes affirmations land. Research on self-talk shows using your name builds confidence.",
+      `<input id="ob-name" placeholder="Your first name" autocomplete="given-name" value="${esc(d.name)}" style="font:400 24px var(--serif);padding:16px">`, d.name ? "Continue" : "Skip", true);
+  else if (s === 2) body = obStep("What do you want to manifest?", "Pick every area you're working on. You can change these anytime.",
+      `<div class="grid2">${CATS.map(c => { const on = d.cats.includes(c.id); return `<button class="area ${on ? "on" : ""}" data-cat="${c.id}" style="${on ? "background:" + c.grad : ""}"><span class="ck">${ic("check")}</span>${ic(c.id)}<span>${esc(c.t)}</span></button>`; }).join("")}</div>`,
+      `Continue (${d.cats.length})`, d.cats.length > 0);
+  else if (s === 3) body = obStep("Describe each goal in your own words", "Be specific. \"Earn $5k a month from design\" beats \"be rich\". We'll turn it into affirmations.",
+      d.cats.map(c => `<div class="card stack" style="gap:10px">${chip(c)}<textarea data-goal="${c}" rows="2" placeholder="e.g. ${esc(CAT[c].ph)}">${esc(d.goals[c] || "")}</textarea></div>`).join(""),
+      "Continue", d.cats.some(c => (d.goals[c] || "").trim()));
+  else if (s === 4) body = obStep("Go deeper (optional)", "Affirmations work best paired with a clear why and an if-then plan for obstacles (the WOOP method, Oettingen & Gollwitzer).",
+      d.cats.filter(c => (d.goals[c] || "").trim()).map(c => `<div class="card stack" style="gap:10px"><b>${esc(d.goals[c])}</b>
+        <input data-why="${c}" placeholder="Why does this matter to you?" value="${esc(d.why[c] || "")}">
+        <input data-ob2="${c}" placeholder="What could get in the way?" value="${esc(d.ob[c] || "")}">
+        <input data-plan="${c}" placeholder="If that happens, I will…" value="${esc(d.plan[c] || "")}"></div>`).join(""), "Continue", true);
+  else if (s === 5) body = obStep("How bold should your affirmations be?", "If \"I am a millionaire\" makes your brain say \"no you're not\", gentle bridge statements work better (Wood et al., 2009).",
+      TONES.map(([id, t, sub]) => `<button class="card radio ${d.tone === id ? "on" : ""}" data-tone="${id}" style="align-items:flex-start;${d.tone === id ? "border-color:var(--rose)" : ""}"><span class="r" style="margin-top:3px"></span><span><b>${t}</b><br><span class="small muted">${esc(sub)}</span></span></button>`).join(""),
+      "Build my affirmations", true);
+  else body = `<div class="stack" style="min-height:80vh;align-content:center;text-align:center;gap:24px"><div class="breath" style="width:180px"><div class="orb" id="buildorb" style="transition:transform 2s ease-in-out"></div><span class="lbl" style="font-size:20px">${ic("wand")}</span></div><h2 id="buildtxt" style="font-family:var(--serif)">Reading your goals…</h2></div>`;
+  $("#app").innerHTML = `<div class="wrap">${head}${body}</div>`;
+  if (s === 6) build();
+}
+const TONES = [["gentle","Gentle","\"I am becoming more confident every day.\" Best if bold statements feel fake right now."],["mixed","Balanced","A blend of gentle bridge statements and powerful declarations."],["bold","Bold","\"I am confident. I am magnetic.\" Pure, present-tense power statements."]];
+const obStep = (t, sub, inner, cta, ok) => `<div class="stack" style="gap:20px"><h1>${esc(t)}</h1><p class="muted">${esc(sub)}</p>${inner}<button class="btn block" data-ob="next" ${ok ? "" : "disabled"}>${esc(cta)}</button></div>`;
+async function build() {
+  const o = $("#buildorb"), t = $("#buildtxt");
+  const msgs = ["Reading your goals…", "Crafting your affirmations…", "Tuning your subliminals…"];
+  for (let i = 0; i < 3; i++) { if (o) o.style.transform = `scale(${i % 2 ? .6 : 1})`; if (t) t.textContent = msgs[i]; await sleep(800); }
+  const d = S.draft;
+  const goals = d.cats.filter(c => (d.goals[c] || "").trim()).map(c => ({id:uid(), cat:c, text:d.goals[c].trim(), why:(d.why[c] || "").trim(), obstacle:(d.ob[c] || "").trim(), plan:(d.plan[c] || "").trim(), achieved:false, at:Date.now()}));
+  S.name = d.name.trim(); S.goals = goals; S.tone = d.tone; S.affs = genAll(goals, S.name); S.onboarded = true; S.draft = null;
+  save(); tab = "today"; render();
+}
+
+/* ---------- Today ---------- */
+function greeting() { const h = new Date().getHours(); return h >= 5 && h < 12 ? "Good morning" : h < 17 && h >= 12 ? "Good afternoon" : h < 22 && h >= 17 ? "Good evening" : "Sweet dreams"; }
+function affCard(a, big) {
+  if (!a) return "";
+  return `<div class="aff" style="background:${CAT[a.cat].grad};${big ? "" : "min-height:220px"}">
+    <div class="row" style="position:relative;z-index:1">${chip(a.cat)}${a.tone === "bridge" && !a.mine ? `<span class="chip" style="background:rgba(0,0,0,.18)">Gentle</span>` : ""}</div>
+    <div class="txt">${esc(a.text)}</div>
+    <div class="acts"><button data-fav="${a.id}" aria-label="Favorite">${ic("heart", a.fav ? "filled" : "")}</button><button data-speak="${a.id}" aria-label="Read aloud">${ic("speaker")}</button><button data-share="${a.id}" aria-label="Copy">${ic("copy")}</button></div></div>`;
+}
+function vToday() {
+  const a = affOfDay(), st = streak(), mood = todayEntry(false)?.mood;
+  const week = [6,5,4,3,2,1,0].map(o => { const d = addDays(new Date(), -o), k = dayKey(d); return `<div><div class="dot ${S.days.includes(k) ? "done" : ""} ${o === 0 ? "today" : ""}">${S.days.includes(k) ? ic("check") : ""}</div>${"SMTWTFS"[d.getDay()]}</div>`; }).join("");
+  const tiles = [["Subliminal","Audio session","headphones","#7b5cff","#3b6cf0","tab:studio"],["Visual","Flash subliminal","eye","#ff7aa8","#8a5cf2","visual"],["Breathe","Calm your mind","wind","#22b8a8","#3567d6","breathe"],["Mirror","Say it to yourself","mirror","#ff9a4d","#e8507a","mirror"]];
+  return `<div class="stack">
+    <div><p class="small muted">${esc(new Date().toLocaleDateString(undefined, {weekday:"long", month:"long", day:"numeric"}))}</p><h1>${esc(greeting())}${S.name ? ",<br>" + esc(S.name) : ""}</h1></div>
+    ${affCard(a, true)}
+    <div class="card row" style="gap:16px;flex-wrap:nowrap"><div style="text-align:center;width:74px;flex:none"><span class="flame">${ic("flame")}</span><div class="big">${st}</div><div class="small muted">day streak</div></div><div class="week" style="flex:1">${week}</div></div>
+    <button class="card row" data-act="ritual" style="text-align:left;flex-wrap:nowrap;gap:14px"><span class="play" style="width:54px;height:54px;margin:0;flex:none;box-shadow:none">${ic(practiced() ? "check" : "play")}</span><span style="flex:1"><b>${practiced() ? "Ritual complete" : "Start your 3-minute ritual"}</b><br><span class="small muted">Breathe · affirm · gratitude · intention</span></span>${ic("right")}</button>
+    <div class="card"><b>How are you feeling?</b><div class="moods" style="margin-top:8px">${["😞","😕","😐","🙂","🤩"].map((e, i) => `<button data-mood="${i + 1}" class="${mood ? (mood === i + 1 ? "on" : "dim") : ""}" aria-label="Mood ${i + 1}">${e}</button>`).join("")}</div></div>
+    <h2>Tune in</h2>
+    <div class="tiles">${tiles.map(([t, s, i, c1, c2, act]) => `<button class="tile" data-act="${act}" style="background:linear-gradient(135deg,${c1},${c2})">${ic(i)}<span><b>${t}</b><br><span>${s}</span></span></button>`).join("")}</div>
+    <div class="card stack" style="gap:12px"><h2>Your goals</h2>${S.goals.length ? S.goals.map(g => `<div class="row" style="flex-wrap:nowrap"><span class="icon-btn" style="background:${CAT[g.cat].grad};border-radius:12px;flex:none">${ic(g.achieved ? "check" : g.cat)}</span><div><b style="${g.achieved ? "text-decoration:line-through" : ""}">${esc(g.text)}</b>${g.plan ? `<div class="small muted">Plan: ${esc(g.plan)}</div>` : ""}</div></div>`).join("") : `<p class="muted">Add goals in the Me tab to get personal affirmations.</p>`}</div>
+  </div>`;
+}
+
+/* ---------- Ritual ---------- */
+let R = null;
+function openRitual() { R = {step:"breathe", deck:deck(5), i:0, rep:0, auto:true, grat:["","",""], intent:""}; paintRitual(); }
+function paintRitual() {
+  const r = R; let body = "";
+  const titles = {breathe:"1 · Breathe", affirm:`2 · Affirm (${Math.min(r.i + 1, r.deck.length)}/${r.deck.length})`, grat:"3 · Gratitude", intent:"4 · Intention", done:"Complete"};
+  if (r.step === "breathe") body = `<div class="center">${breathHTML()}<div><button class="soft" data-r="skip">Skip</button></div></div>`;
+  else if (r.step === "affirm") {
+    const a = r.deck[r.i];
+    body = `<div class="center">${a ? `<p class="say">${esc(a.text)}</p><p class="muted">Say it out loud, slowly. Feel it as already true.</p><div class="row" style="justify-content:center">${[0,1,2].map(k => `<span style="width:10px;height:10px;border-radius:50%;background:${k < r.rep ? "var(--rose)" : "rgba(255,255,255,.2)"}"></span>`).join("")}</div>` : `<p class="say">Add a goal to get personal affirmations.</p>`}
+      <button class="btn block" data-r="said">${r.rep < 2 ? `I said it (${r.rep + 1}/3)` : "I believe it"}</button>
+      <div class="row between"><button class="soft ${r.auto ? "on" : ""}" data-r="auto">${ic("speaker")} Read aloud</button><button class="soft" data-r="nextaff">Next</button></div></div>`;
+  } else if (r.step === "grat") body = `<div class="stack" style="gap:16px;padding-top:4vh"><h1>Three things you're grateful for</h1><p class="muted">Gratitude primes your brain to notice evidence that your goals are coming true.</p>
+      ${[0,1,2].map(k => `<input id="rg${k}" data-rg="${k}" value="${esc(r.grat[k])}" placeholder="${["My health","Someone who loves me","A small win today"][k]}">`).join("")}<button class="btn block" data-r="tointent">Continue</button></div>`;
+  else if (r.step === "intent") { const g = S.goals.find(g => g.plan && g.obstacle && !g.achieved);
+    body = `<div class="stack" style="gap:16px;padding-top:4vh"><h1>Set today's intention</h1><p class="muted">One concrete action that moves you toward your goals today.</p>
+      <textarea id="rint" data-rint placeholder="Today I will…">${esc(r.intent)}</textarea>
+      ${g ? `<p class="small muted">Remember your plan: if ${esc(lowerFirst(g.obstacle))}, ${esc(lowerFirst(g.plan))}.</p>` : ""}<button class="btn block" data-r="finish">Complete ritual</button></div>`; }
+  else body = `<div class="center"><span class="flame" style="transform:scale(3.2);display:block;margin:40px auto">${ic("flame")}</span><h1>${streak()} day streak!</h1><p class="muted">You showed up for yourself today. That's how new beliefs are built.</p><button class="btn block" data-act="close">Done</button></div>`;
+  const keep = $("#layer .ov");
+  if (keep && r.step !== "breathe") { keep.innerHTML = topBar(titles[r.step]) + `<div class="body">${body}</div>`; }
+  else { openLayer(topBar(titles[r.step]) + `<div class="body">${body}</div>`, () => { stopSpeak(); stopBreath(); R = null; }); }
+  if (r.step === "breathe") runBreath(PATTERNS[0], 2, () => { if (R) { R.step = "affirm"; paintRitual(); ritualSpeak(); } });
+}
+function ritualSpeak() { const a = R && R.deck[R.i]; if (a && R.auto) speak(a.text); }
+function ritualNext() { R.rep = 0; if (R.i + 1 < R.deck.length) { R.i++; paintRitual(); ritualSpeak(); } else { stopSpeak(); R.step = "grat"; paintRitual(); } }
+
+/* ---------- Breathing ---------- */
+const PATTERNS = [{id:"box", n:"Box", d:"4-4-4-4 · focus & calm", p:[4,4,4,4]}, {id:"478", n:"4-7-8", d:"Deep relaxation & sleep", p:[4,7,8,0]}, {id:"coh", n:"Coherent", d:"5.5 in · 5.5 out · heart coherence", p:[5.5,0,5.5,0]}];
+const breathHTML = () => `<div class="breath"><div class="halo" id="bhalo"></div><div class="orb" id="borb"></div><span class="lbl" id="blbl">Get ready</span></div><p class="small muted" id="bcount"></p>`;
+let breathRun = 0;
+function stopBreath() { breathRun++; }
+async function runBreath(pat, cycles, done) {
+  const my = ++breathRun; await sleep(800);
+  const names = ["Breathe in","Hold","Breathe out","Hold"], targets = [1, 1, .55, .55];
+  for (let c = 0; cycles === 0 || c < cycles; c++) {
+    const bc = $("#bcount"); if (bc && cycles) bc.textContent = `${c + 1} of ${cycles}`;
+    for (let k = 0; k < 4; k++) {
+      const dur = pat.p[k]; if (!dur) continue; if (my !== breathRun) return;
+      const o = $("#borb"), h = $("#bhalo"), l = $("#blbl"); if (!o) return;
+      l.textContent = names[k];
+      [o, h].forEach(e => { e.style.transition = `transform ${dur}s ease-in-out`; e.style.transform = `scale(${k === 0 && e === h ? 1.08 : targets[k]})`; });
+      await sleep(dur * 1000);
+    }
+  }
+  if (my !== breathRun) return;
+  const l = $("#blbl"); if (l) l.textContent = "Beautiful"; await sleep(700);
+  if (my === breathRun && done) done();
+}
+function openBreathe(pi = 0) {
+  openLayer(topBar("Breathe") + `<div class="body"><div class="center">${breathHTML()}<div class="seg">${PATTERNS.map((p, i) => `<button class="${i === pi ? "on" : ""}" data-bp="${i}">${p.n}</button>`).join("")}</div><p class="muted">${esc(PATTERNS[pi].d)}</p></div></div>`, stopBreath);
+  runBreath(PATTERNS[pi], 0);
+}
+
+/* ---------- Mirror ---------- */
+let camStream = null, mirrorDeck = [], mirrorI = 0;
+function openMirror() {
+  mirrorDeck = deck(10); mirrorI = 0;
+  openLayer(`<div style="position:relative;flex:1;display:flex;flex-direction:column;background:#000">
+    <video id="mvid" playsinline muted autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:0;transition:opacity .4s"></video>
+    <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 35%,transparent 55%,rgba(0,0,0,.75))"></div>
+    <div style="position:relative">${topBar("Mirror work")}</div>
+    <div style="position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:0 20px calc(26px + var(--safe-b));text-align:center;gap:16px">
+      <div id="mcam"><p class="muted">Look into your own eyes and say it like you mean it.</p><button class="soft" data-act="camon" style="margin-top:12px">${ic("eye")} Turn on camera</button></div>
+      <p class="say" id="mtext" style="text-shadow:0 2px 12px #000">${esc(mirrorDeck[0]?.text || "Add goals to get affirmations.")}</p>
+      <div class="row" style="justify-content:center;flex-wrap:nowrap"><button class="icon-btn" data-act="mprev" aria-label="Previous">${ic("left")}</button><button class="btn" data-act="mnext" style="flex:1;max-width:320px">Next affirmation</button></div>
+    </div></div>`, () => { if (camStream) camStream.getTracks().forEach(t => t.stop()); camStream = null; });
+}
+async function camOn() {
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}, audio:false});
+    const v = $("#mvid"); if (!v) { camStream.getTracks().forEach(t => t.stop()); return; }
+    v.srcObject = camStream; v.style.opacity = 1; $("#mcam").innerHTML = `<p class="muted">Look into your own eyes and say it like you mean it.</p>`;
+  } catch (e) { const m = $("#mcam"); if (m) m.innerHTML = `<p class="muted">The camera isn't available here. You can still read each affirmation aloud, or open Aura in your phone's browser to use the mirror.</p>`; }
+}
+
+/* ---------- Visual subliminal ---------- */
+const V = {run:0, raf:0, mode:"flash", flash:80, every:2, op:.85, ui:true};
+function openVisual() {
+  const lines = shuffle(script());
+  openLayer(`<div style="position:relative;flex:1;overflow:hidden;background:#0d0b1f" id="visroot"><canvas id="viscanvas"></canvas><div class="vistext" id="vistext"></div><div id="visui" style="position:relative;display:flex;flex-direction:column;min-height:100%">${topBar(lines.length ? lines.length + " affirmations" : "No affirmations selected")}<div style="flex:1" data-act="visui"></div>
+    <div class="card stack" id="visctl" style="margin:0 16px calc(20px + var(--safe-b));gap:10px;background:rgba(20,16,40,.85);backdrop-filter:blur(12px)">
+      <div class="seg"><button data-vm="flash" class="${V.mode === "flash" ? "on" : ""}">Flash</button><button data-vm="slide" class="${V.mode === "slide" ? "on" : ""}">Slideshow</button></div>
+      <div id="vissliders"></div><p class="small muted" style="text-align:center">Tap the background to hide controls. Pair it with an audio subliminal for a full session.</p></div></div></div>`,
+    () => { V.run++; cancelAnimationFrame(V.raf); });
+  paintVisSliders(); drawHypno(); visLoop(lines);
+}
+function paintVisSliders() {
+  const s = $("#vissliders"); if (!s) return;
+  const rows = V.mode === "flash" ? [["flash","Flash",30,400,10,v => v + " ms"],["every","Every",.5,6,.5,v => v + " s"]] : [["every","Hold",3,12,1,v => v + " s"]];
+  rows.push(["op","Text",.1,1,.05,v => Math.round(v * 100) + "%"]);
+  s.innerHTML = rows.map(([k, l, mn, mx, stp, f]) => `<label class="label"><span>${l}</span><span id="vl-${k}">${f(V[k])}</span></label><input type="range" data-vs="${k}" min="${mn}" max="${mx}" step="${stp}" value="${V[k]}">`).join("");
+  s._fmt = Object.fromEntries(rows.map(r => [r[0], r[5]]));
+}
+function drawHypno() {
+  const c = $("#viscanvas"); if (!c) return; const ctx = c.getContext("2d"); const my = V.run;
+  const frame = t => {
+    if (my !== V.run || !c.isConnected) return;
+    const w = c.width = c.clientWidth * devicePixelRatio, h = c.height = c.clientHeight * devicePixelRatio, cx = w / 2, cy = h / 2, R = Math.hypot(w, h) / 2, s = t / 1000;
+    ctx.fillStyle = "#0d0b1f"; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 14; i++) {
+      const ph = (s * .12 + i / 14) % 1, r = ph * R, hue = 290 + 40 * Math.sin(s * .2 + i);
+      ctx.strokeStyle = `hsla(${hue},70%,70%,${.35 * (1 - ph)})`; ctx.lineWidth = (2 + 10 * (1 - ph)) * devicePixelRatio;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    }
+    const p = (60 + 14 * Math.sin(s * 1.2)) * devicePixelRatio, g = ctx.createRadialGradient(cx, cy, 0, cx, cy, p);
+    g.addColorStop(0, "rgba(255,122,168,.6)"); g.addColorStop(1, "rgba(255,122,168,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, p, 0, Math.PI * 2); ctx.fill();
+    V.raf = requestAnimationFrame(frame);
+  };
+  V.raf = requestAnimationFrame(frame);
+}
+async function visLoop(lines) {
+  const my = ++V.run; drawHypno();
+  if (!lines.length) return; let i = 0;
+  while (my === V.run) {
+    const el = $("#vistext"); if (!el) return;
+    el.style.opacity = V.op; el.textContent = lines[i++ % lines.length];
+    if (V.mode === "flash") { el.style.transition = "none"; await sleep(V.flash); if (my !== V.run) return; el.textContent = ""; await sleep(V.every * 1000); }
+    else { el.style.transition = "opacity 1.2s"; el.style.opacity = 0; requestAnimationFrame(() => { el.style.opacity = V.op; }); await sleep(V.every * 1000); el.style.opacity = 0; await sleep(1100); }
+  }
+}
+
+/* ---------- Library ---------- */
+const L = {filter:"all", cat:null, q:""};
+function libItems() {
+  let l = L.filter === "favs" ? favs() : L.filter === "mine" ? S.affs.filter(a => a.mine) : visible();
+  if (L.cat) l = l.filter(a => a.cat === L.cat);
+  if (L.q) l = l.filter(a => a.text.toLowerCase().includes(L.q.toLowerCase()));
+  return l;
+}
+function vLibrary() {
+  const used = CATS.filter(c => S.affs.some(a => a.cat === c.id));
+  return `<div class="stack">
+    <div class="row between"><h1>Affirmations</h1><button class="icon-btn" data-act="addaff" aria-label="Write your own" style="background:var(--rose);color:#2a0a18">${ic("plus")}</button></div>
+    <input id="libq" type="search" placeholder="Search affirmations" value="${esc(L.q)}">
+    <div class="seg">${[["all","All"],["favs","Favorites"],["mine","My own"]].map(([k, l]) => `<button data-lf="${k}" class="${L.filter === k ? "on" : ""}">${l}</button>`).join("")}</div>
+    <div class="chips"><button data-lc="" class="chip" style="background:${L.cat ? "rgba(255,255,255,.08)" : "var(--rose)"};color:${L.cat ? "#fff" : "#2a0a18"}">All areas</button>${used.map(c => `<button data-lc="${c.id}">${chip(c.id, !L.cat || L.cat === c.id)}</button>`).join("")}</div>
+    <div class="row between"><button class="soft" data-act="slideshow">${ic("play")} Play as slideshow</button><button class="soft" data-act="regen">${ic("wand")} Regenerate</button></div>
+    <div class="row"><span class="small muted">Tone:</span><div class="seg" style="flex:1">${TONES.map(([id, t]) => `<button data-tone2="${id}" class="${S.tone === id ? "on" : ""}">${t}</button>`).join("")}</div></div>
+    <div id="liblist" class="stack" style="gap:10px"></div></div>`;
+}
+function paintList() {
+  const el = $("#liblist"); if (!el) return; const l = libItems();
+  el.innerHTML = l.length ? l.map((a, i) => `<div class="li"><span class="bar" style="background:${CAT[a.cat].grad}"></span><button data-read="${i}" style="flex:1;text-align:left"><div class="t">${esc(a.text)}</div><div class="m">${esc(CAT[a.cat].s)}${a.mine ? " · Mine" : ""}${a.tone === "bridge" && !a.mine ? " · Gentle" : ""}</div></button>
+     <div style="display:grid;gap:4px;align-content:start"><button class="icon-btn heart" data-fav="${a.id}" aria-label="Favorite" style="background:none">${ic("heart", a.fav ? "filled" : "")}</button><button class="icon-btn" data-del="${a.id}" aria-label="Delete" style="background:none;color:var(--muted)">${ic("trash")}</button></div></div>`).join("")
+    : `<div class="card" style="text-align:center"><p class="muted">${L.filter === "favs" ? "Tap the heart on any affirmation to save it here." : "Nothing here yet. Write your own or add more goals."}</p></div>`;
+}
+let RD = null;
+function openReader(list, start) {
+  RD = {list, i:start, auto:false};
+  openLayer(`<div id="rdroot" style="flex:1;display:flex;flex-direction:column"></div>`, () => { RD = null; stopSpeak(); });
+  paintReader();
+}
+function paintReader() {
+  const r = RD; if (!r) return; const a = r.list[r.i]; const root = $("#rdroot"); if (!root || !a) return;
+  root.style.background = `radial-gradient(70% 50% at 50% 30%,${CAT[a.cat].a}55,transparent 70%)`;
+  root.innerHTML = topBar(`${r.i + 1} / ${r.list.length}`) + `<div class="body"><div class="center">${chip(a.cat)}<p class="say">${esc(a.text)}</p>
+    <div class="row" style="justify-content:center"><button class="icon-btn" data-fav="${a.id}" aria-label="Favorite">${ic("heart", a.fav ? "filled" : "")}</button><button class="icon-btn" data-speak="${a.id}" aria-label="Read aloud">${ic("speaker")}</button><button class="icon-btn" data-share="${a.id}" aria-label="Copy">${ic("copy")}</button></div></div>
+    <div class="row" style="flex-wrap:nowrap"><button class="icon-btn" data-rd="-1" aria-label="Previous">${ic("left")}</button><button class="soft ${r.auto ? "on" : ""}" data-rd="auto" style="flex:1;justify-content:center">${ic(r.auto ? "stop" : "play")} ${r.auto ? "Stop auto-play" : "Auto-play with voice"}</button><button class="icon-btn" data-rd="1" aria-label="Next">${ic("right")}</button></div></div>`;
+}
+function readerGo(d) { if (!RD) return; RD.i = (RD.i + d + RD.list.length) % RD.list.length; S.read++; save(); paintReader(); if (RD.auto) readerSpeak(); }
+function readerSpeak() { const a = RD && RD.list[RD.i]; if (!a) return; speak(a.text, {id:a.id, onend:() => setTimeout(() => { if (RD && RD.auto) readerGo(1); }, 1200)}); }
+function openAddAff() {
+  openLayer(topBar("New affirmation") + `<div class="body">
+    <textarea id="na" placeholder="I am…" style="font:400 22px/1.35 var(--serif);min-height:130px"></textarea>
+    <p class="small" id="naneg" style="color:var(--gold);display:none">Tip: your brain focuses on what you mention. Try framing it positively, "I am calm" instead of "I'm not anxious".</p>
+    <div><button class="soft" data-act="polish">${ic("wand")} Polish to present tense</button></div>
+    <b>Area</b><div class="row" id="nacat">${CATS.map(c => `<button data-nac="${c.id}">${chip(c.id, c.id === "confidence")}</button>`).join("")}</div>
+    <div class="card"><b>Writing powerful affirmations</b><p class="small muted" style="margin-top:6px">Start with "I am", "I have" or "I choose". Use the present tense, as if it's already true. Say what you want, not what you don't. Short and emotional beats long and logical. If it feels like a lie, try "I am becoming…".</p></div>
+    <button class="btn block" data-act="saveaff">Save affirmation</button></div>`);
+  $("#nacat").dataset.sel = "confidence";
+}
+
+/* ---------- Studio ---------- */
+const statusLine = () => { const st = S.studio; return `${script().length} affirmations · ${SOUNDS.find(s => s[0] === st.sound)[1]}${st.sound === "binaural" ? " " + WAVES[st.wave][1] : ""} · ${st.dur ? st.dur + " min" : "loop"}`; };
+const PRESETS = [["Sleep","sleep",{sound:"binaural",wave:"delta",mode:"subliminal",vvol:.1,bvol:.45,dur:45,rate:.85,layers:1}],["Morning","sun",{sound:"pink",mode:"audible",vvol:1,bvol:.25,dur:10,rate:.95,layers:1}],["Focus","focus",{sound:"binaural",wave:"beta",mode:"subliminal",vvol:.12,bvol:.4,dur:45,rate:1,layers:2}],["Manifest","sparkles",{sound:"binaural",wave:"theta",mode:"whisper",vvol:.35,bvol:.5,dur:20,rate:.9,layers:3}],["Calm","peace",{sound:"ocean",mode:"whisper",vvol:.3,bvol:.6,dur:15,rate:.85,layers:1}]];
+const slider = (id, label, val, min, max, step, out) => `<div><label class="label" for="${id}"><span>${label}</span><span id="${id}-o">${out}</span></label><input type="range" id="${id}" data-st="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
+function vStudio() {
+  const st = S.studio, sc = script();
+  return `<div class="stack">
+    <h1>Subliminal studio</h1>
+    <div style="padding:16px 0;text-align:center" class="stack"><button class="play ${A.playing ? "on" : ""}" id="playbtn" data-act="play" aria-label="Play or stop">${ic(A.playing ? "stop" : "play")}</button>
+      <b id="pstat">${A.playing ? "" : esc(statusLine())}</b><p class="small muted">Headphones recommended${st.sound === "binaural" ? " (needed for binaural beats)" : ""}. Keep this tab open while it plays.</p></div>
+    <div class="chips">${PRESETS.map(([n, i], k) => `<button class="opt" data-preset="${k}" style="min-width:84px">${ic(i)}${n}</button>`).join("")}</div>
+    <div class="card stack"><h2>Affirmations</h2>
+      <div class="seg">${[["all","All goals"],["favs","Favorites"],["mine","Mine"],["cat","One area"]].map(([k, l]) => `<button data-src="${k}" class="${st.src === k ? "on" : ""}">${l}</button>`).join("")}</div>
+      ${st.src === "cat" ? `<div class="chips">${CATS.map(c => `<button data-scat="${c.id}">${chip(c.id, st.cat === c.id)}</button>`).join("")}</div>` : ""}
+      <details><summary>Preview script (${sc.length})</summary><div class="small muted" style="margin-top:8px;display:grid;gap:6px">${sc.slice(0, 40).map(l => `<span>• ${esc(l)}</span>`).join("") || `<span style="color:var(--gold)">No affirmations in this selection yet.</span>`}${sc.length > 40 ? `<span>+ ${sc.length - 40} more</span>` : ""}</div></details></div>
+    <div class="card stack"><h2>Voice</h2>
+      <div class="seg"><button data-own="0" class="${!st.own ? "on" : ""}">AI voice</button><button data-own="1" class="${st.own ? "on" : ""}">My own voice</button></div>
+      ${st.own ? `<div class="row between"><span class="small">${myVoice ? `Recording ready (${fmt(myVoice.dur || 0)})` : "No recording yet"}</span><button class="soft" data-act="record">${ic("mic")} ${myVoice ? "Re-record" : "Record"}</button></div>
+        ${slider("layers", "Layers (stacked voices)", st.layers, 1, 3, 1, st.layers)}`
+      : `${slider("rate", "Speed", st.rate, .5, 1.5, .05, Math.round(st.rate * 100) + "%")}${slider("pitch", "Pitch", st.pitch, .6, 1.4, .05, st.pitch.toFixed(2) + "x")}`}
+      <div class="seg">${Object.keys(MODES).map(k => `<button data-mode="${k}" class="${st.mode === k ? "on" : ""}">${cap(k)}</button>`).join("")}</div>
+      <p class="small muted">${MODES[st.mode][1]}${!st.own ? " Some phones ignore the AI voice's volume; if it sounds too loud, use your own recording." : ""}</p>
+      ${slider("vvol", "Voice level", st.vvol, 0, 1, .01, Math.round(st.vvol * 100) + "%")}</div>
+    <div class="card stack"><h2>Soundscape</h2>
+      <div class="opts">${SOUNDS.map(([k, l, i]) => `<button class="opt ${st.sound === k ? "on" : ""}" data-sound="${k}">${ic(i)}${l}</button>`).join("")}</div>
+      ${st.sound === "binaural" ? `<div><b class="small">Brainwave target</b>${Object.entries(WAVES).map(([k, w]) => `<button class="radio ${st.wave === k ? "on" : ""}" data-wave="${k}"><span class="r"></span><b class="small">${w[1]}</b><span class="small muted">${w[2]}</span></button>`).join("")}</div>` : ""}
+      ${st.sound !== "silence" ? slider("bvol", "Background level", st.bvol, 0, 1, .01, Math.round(st.bvol * 100) + "%") : ""}</div>
+    <div class="card stack"><h2>Sleep timer</h2><div class="chips">${[5,10,20,30,45,60,90,0].map(m => `<button class="soft ${st.dur === m ? "on" : ""}" data-dur="${m}">${m ? m + " min" : "Loop"}</button>`).join("")}</div><p class="small muted">The audio fades out gently at the end.</p></div>
+    <button class="card row" data-act="visual" style="text-align:left;flex-wrap:nowrap">${ic("eye")}<span style="flex:1"><b>Visual subliminal</b><br><span class="small muted">Flash affirmations on screen. Pair it with the audio.</span></span>${ic("right")}</button>
+    <button class="card row" data-act="science" style="text-align:left;flex-wrap:nowrap">${ic("cap")}<span style="flex:1"><b>The science, honestly</b><br><span class="small muted">What research says about affirmations and subliminals</span></span>${ic("right")}</button>
+  </div>`;
+}
+const fmtSt = {rate:v => Math.round(v * 100) + "%", pitch:v => (+v).toFixed(2) + "x", vvol:v => Math.round(v * 100) + "%", bvol:v => Math.round(v * 100) + "%", layers:v => v};
+function studioTitle() { const st = S.studio; return st.src === "favs" ? "Favorites subliminal" : st.src === "mine" ? "My words subliminal" : st.src === "cat" ? CAT[st.cat].s + " subliminal" : "My goals subliminal"; }
+function togglePlay() {
+  if (A.playing) { A.stop(); return; }
+  const sc = shuffle(script());
+  if (!sc.length && S.studio.sound === "silence") { toast("Nothing to play: add affirmations or pick a soundscape"); return; }
+  A.start({...S.studio, own:S.studio.own && !!myVoice}, sc, studioTitle());
+}
+
+/* ---------- Recorder ---------- */
+let REC = null;
+function openRecorder() {
+  const sc = script().slice(0, 30);
+  openLayer(topBar("Record your voice") + `<div class="body">
+    <p class="muted">Read each affirmation slowly, with feeling. Pause between them. Two to five minutes is perfect; it will loop.</p>
+    <div class="card" style="max-height:40vh;overflow:auto;display:grid;gap:14px">${sc.map(l => `<p style="font:400 20px/1.35 var(--serif)">${esc(l)}</p>`).join("") || `<p class="muted">Add affirmations first.</p>`}</div>
+    <div class="meter" id="meter">${Array.from({length:24}, (_, i) => `<i style="height:${8 + (i % 6) * 5}px"></i>`).join("")}</div>
+    <b id="rectime" style="text-align:center;font-size:24px">0:00</b>
+    <div class="row" style="justify-content:center;gap:28px"><button class="icon-btn" data-act="recplay" aria-label="Play back" style="width:56px;height:56px">${ic("play")}</button><button class="rec" id="recbtn" data-act="rec" aria-label="Record"><i></i></button><button class="icon-btn" data-act="recdel" aria-label="Delete recording" style="width:56px;height:56px">${ic("trash")}</button></div>
+    <p class="small muted" id="recmsg" style="text-align:center">${myVoice ? "You have a saved recording." : ""}</p></div>`, () => recStop(true));
+}
+async function recStart() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const mr = new MediaRecorder(stream), chunks = [];
+    A.ensure(); const an = A.ctx.createAnalyser(); an.fftSize = 256; const src = A.ctx.createMediaStreamSource(stream); src.connect(an);
+    REC = {mr, stream, chunks, t0:Date.now(), an, src};
+    mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+    mr.onstop = async () => {
+      const blob = new Blob(chunks, {type:mr.mimeType || "audio/webm"}); const dur = (Date.now() - REC.t0) / 1000;
+      myVoice = {blob, dur}; await idbSet("voice", myVoice); S.studio.own = true; save();
+      const m = $("#recmsg"); if (m) m.textContent = `Saved ${fmt(dur)}. Your subliminal will now use your voice.`;
+      REC = null;
+    };
+    mr.start(); $("#recbtn").classList.add("on");
+    const buf = new Uint8Array(an.frequencyBinCount);
+    const loop = () => { if (!REC || REC.mr.state !== "recording") return; an.getByteFrequencyData(buf); const lv = buf.reduce((a, b) => a + b, 0) / buf.length / 128;
+      document.querySelectorAll("#meter i").forEach((e, i) => e.classList.toggle("on", i / 24 < lv)); const t = $("#rectime"); if (t) t.textContent = fmt((Date.now() - REC.t0) / 1000); requestAnimationFrame(loop); };
+    loop();
+  } catch (e) { const m = $("#recmsg"); if (m) m.textContent = "The microphone isn't available here. Open Aura in your phone's browser (Safari or Chrome) to record your voice."; }
+}
+function recStop(closing) {
+  if (!REC) return;
+  try { REC.mr.state === "recording" && REC.mr.stop(); REC.stream.getTracks().forEach(t => t.stop()); REC.src.disconnect(); } catch (e) {}
+  const b = $("#recbtn"); if (b) b.classList.remove("on");
+  if (closing) setTimeout(render, 300);
+}
+let recAudio = null;
+function recPlay() { if (recAudio) { recAudio.pause(); recAudio = null; return; } if (!myVoice) return; recAudio = new Audio(URL.createObjectURL(myVoice.blob)); recAudio.onended = () => recAudio = null; recAudio.play().catch(() => {}); }
+
+/* ---------- Journal ---------- */
+function vJournal() {
+  const pts = moodPts();
+  return `<div class="stack">
+    <div class="row between"><h1>Journal</h1><button class="icon-btn" data-act="jtoday" aria-label="Write today's entry" style="background:var(--rose);color:#2a0a18">${ic("edit")}</button></div>
+    ${pts.length >= 2 ? `<div class="card"><b>Mood, last 14 days</b><div class="chart" id="chart"></div></div>` : ""}
+    <div class="card stack" style="gap:10px"><h2>Evidence log</h2><p class="muted small">Your brain believes evidence more than words. Every day, write down one sign that you're becoming the person in your affirmations, however small.</p><div><button class="soft" data-act="jtoday">Log today's win</button></div></div>
+    ${S.journal.length ? S.journal.slice().sort((a, b) => b.date.localeCompare(a.date)).map(e => `<button class="card" data-jedit="${e.id}" style="text-align:left;display:grid;gap:8px">
+      <div class="row between"><b>${esc(new Date(e.date + "T12:00:00").toLocaleDateString(undefined, {weekday:"long", day:"numeric", month:"short"}))}</b><span style="font-size:24px">${e.mood ? ["😞","😕","😐","🙂","🤩"][e.mood - 1] : ""}</span></div>
+      ${e.intent ? `<span class="small">Intention: ${esc(e.intent)}</span>` : ""}
+      ${e.grat.filter(Boolean).map(g => `<span class="small"><span style="color:var(--rose)">♥</span> ${esc(g)}</span>`).join("")}
+      ${e.wins ? `<span class="small"><span style="color:var(--gold)">★</span> ${esc(e.wins)}</span>` : ""}
+      ${e.note ? `<span class="small muted">${esc(e.note)}</span>` : ""}</button>`).join("") : `<div class="card" style="text-align:center"><p class="muted">Your journal is empty. Log gratitude, wins and evidence that your affirmations are coming true.</p></div>`}
+  </div>`;
+}
+function moodPts() { const cut = dayKey(addDays(new Date(), -13)); return S.journal.filter(e => e.mood && e.date >= cut).sort((a, b) => a.date.localeCompare(b.date)); }
+function drawChart() {
+  const el = $("#chart"); if (!el) return; const pts = moodPts();
+  const draw = () => {
+    const w = el.clientWidth, h = el.clientHeight, padL = 30, padB = 20; if (!w) return;
+    const start = addDays(new Date(), -13).setHours(12, 0, 0, 0), span = 13 * 864e5;
+    const xy = pts.map(e => [padL + (new Date(e.date + "T12:00:00") - start) / span * (w - padL - 10), 8 + (5 - e.mood) / 4 * (h - padB - 16)]);
+    const line = xy.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join("");
+    const area = line + `L${xy[xy.length - 1][0]},${h - padB}L${xy[0][0]},${h - padB}Z`;
+    el.innerHTML = `<svg viewBox="0 0 ${w} ${h}"><defs><linearGradient id="mg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff7aa8" stop-opacity=".45"/><stop offset="1" stop-color="#ff7aa8" stop-opacity="0"/></linearGradient></defs>
+      ${[1,3,5].map(m => { const y = 8 + (5 - m) / 4 * (h - padB - 16); return `<line x1="${padL}" x2="${w}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.08)"/><text x="0" y="${y + 6}" font-size="15">${["😞","😕","😐","🙂","🤩"][m - 1]}</text>`; }).join("")}
+      <path d="${area}" fill="url(#mg)"/><path d="${line}" fill="none" stroke="#ff7aa8" stroke-width="3" stroke-linejoin="round"/>${xy.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff"/>`).join("")}
+      ${[13, 6, 0].map(o => { const d = addDays(new Date(), -o); const x = padL + (13 - o) / 13 * (w - padL - 10); return `<text x="${x}" y="${h - 4}" font-size="12" fill="#b3a9cc" text-anchor="${o === 13 ? "start" : o === 0 ? "end" : "middle"}">${d.toLocaleDateString(undefined, {month:"short", day:"numeric"})}</text>`; }).join("")}</svg>`;
+  };
+  const chartRO = new ResizeObserver(draw); chartRO.observe(el);
+}
+function openEntry(e) {
+  const x = JSON.parse(JSON.stringify(e)); while (x.grat.length < 3) x.grat.push("");
+  openLayer(topBar(new Date(x.date + "T12:00:00").toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"})) + `<div class="body" id="jform" data-id="${x.id}">
+    <b>Mood</b><div class="moods" id="jmood" data-mood="${x.mood || ""}">${["😞","😕","😐","🙂","🤩"].map((m, i) => `<button data-jm="${i + 1}" class="${x.mood ? (x.mood === i + 1 ? "on" : "dim") : ""}">${m}</button>`).join("")}</div>
+    <b>Grateful for</b>${x.grat.slice(0, 3).map((g, i) => `<input id="jg${i}" value="${esc(g)}" placeholder="Gratitude ${i + 1}">`).join("")}
+    <b>Today's intention</b><input id="ji" value="${esc(x.intent)}" placeholder="Today I will…">
+    <b>Evidence / win</b><textarea id="jw" placeholder="A sign I'm becoming who I want to be…">${esc(x.wins)}</textarea><p class="small muted">Tiny counts. "I spoke up in class" is evidence for "I am confident".</p>
+    <b>Notes</b><textarea id="jn" placeholder="Anything on your mind">${esc(x.note)}</textarea>
+    <button class="btn block" data-act="jsave">Save</button><button class="soft" data-act="jdel" style="align-self:center;color:var(--muted)">${ic("trash")} Delete entry</button></div>`);
+}
+
+/* ---------- Me ---------- */
+function vMe() {
+  const stats = [[streak(),"Streak"],[Math.max(S.best, streak()),"Best"],[S.days.length,"Days"],[Math.round(S.minutes),"Minutes"],[S.read,"Affirmed"],[S.goals.filter(g => g.achieved).length,"Achieved"]];
+  return `<div class="stack">
+    <div class="row" style="flex-wrap:nowrap;gap:14px"><span class="play" style="width:58px;height:58px;margin:0;flex:none;box-shadow:none;font:700 24px var(--sans)">${esc((S.name[0] || "A").toUpperCase())}</span><input id="mename" value="${esc(S.name)}" placeholder="Your name" style="font-size:20px;font-weight:600"></div>
+    <div class="stats">${stats.map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+    <div class="card stack" style="gap:10px"><div class="row between"><h2>My goals</h2><button class="soft" data-act="addgoal">${ic("plus")} Add</button></div>
+      ${S.goals.map(g => `<button class="row" data-goal-edit="${g.id}" style="flex-wrap:nowrap;text-align:left;min-height:48px"><span class="icon-btn" style="background:${CAT[g.cat].grad};border-radius:12px;flex:none">${ic(g.achieved ? "check" : g.cat)}</span><span style="flex:1"><b style="${g.achieved ? "text-decoration:line-through" : ""}">${esc(g.text)}</b><br><span class="small muted">${g.achieved ? "Achieved" : esc(CAT[g.cat].t)}</span></span>${ic("right")}</button>`).join("") || `<p class="muted small">No goals yet.</p>`}
+      <p class="small muted">Editing a goal rewrites its affirmations. Favorites are always kept.</p></div>
+    <div class="card stack" style="gap:10px"><h2>Affirmation style</h2><div class="seg">${TONES.map(([id, t]) => `<button data-tone2="${id}" class="${S.tone === id ? "on" : ""}">${t}</button>`).join("")}</div><p class="small muted">${esc(TONES.find(t => t[0] === S.tone)[2])}</p><div><button class="soft" data-act="regen">${ic("wand")} Regenerate all affirmations</button></div></div>
+    <div class="card stack" style="gap:10px"><h2>Voice</h2>
+      <select id="mevoice"><option value="">Automatic (best available)</option>${voices.map(v => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === S.voice ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select>
+      ${slider("merate", "Reading speed", S.rate, .6, 1.4, .05, Math.round(S.rate * 100) + "%").replace('data-st="merate"', 'data-me="rate"')}
+      <div><button class="soft" data-act="testvoice">${ic("speaker")} Test voice</button></div>
+      <p class="small muted">On iPhone, download better voices in Settings › Accessibility › Spoken Content › Voices.</p></div>
+    <div class="card stack" style="gap:10px"><h2>Install on your phone</h2><p class="small muted">On iPhone, open this page in Safari, tap Share, then Add to Home Screen. Aura then opens full-screen like a normal app, and you can use it offline.</p></div>
+    <div class="card stack" style="gap:10px"><h2>Backup</h2><p class="small muted">Everything is saved on this device${cloudRef ? " and in your Claude account" : ""}. Copy a backup to move your goals, affirmations and journal to another device.</p>
+      <div class="row"><button class="soft" data-act="export">${ic("copy")} Copy backup</button><button class="soft" data-act="import">Restore from backup</button></div></div>
+    <button class="card row" data-act="science" style="text-align:left;flex-wrap:nowrap">${ic("cap")}<span style="flex:1"><b>The science behind affirmations</b></span>${ic("right")}</button>
+    <button class="soft" data-act="reset" style="align-self:center;color:#ff8a8a">Reset all data</button>
+  </div>`;
+}
+function openGoal(g) {
+  const isNew = !g; g = g ? {...g} : {id:uid(), cat:"confidence", text:"", why:"", obstacle:"", plan:"", achieved:false, at:Date.now()};
+  const prev = isNew ? "" : genGoal(g, S.name).slice(0, 4).map(a => `<p style="font:400 17px/1.4 var(--serif)">${esc(a.text)}</p>`).join("");
+  openLayer(topBar(isNew ? "New goal" : "Edit goal") + `<div class="body" id="gform" data-id="${g.id}" data-new="${isNew ? 1 : 0}">
+    <b>Area</b><select id="gcat">${CATS.map(c => `<option value="${c.id}" ${c.id === g.cat ? "selected" : ""}>${esc(c.t)}</option>`).join("")}</select>
+    <b>Goal</b><textarea id="gtext" rows="2" placeholder="e.g. ${esc(CAT[g.cat].ph)}">${esc(g.text)}</textarea>
+    <b>Go deeper (WOOP)</b><input id="gwhy" value="${esc(g.why)}" placeholder="Why does this matter to you?"><input id="gob" value="${esc(g.obstacle)}" placeholder="What might get in the way?"><input id="gplan" value="${esc(g.plan)}" placeholder="If that happens, I will…">
+    <p class="small muted">Wish, Outcome, Obstacle, Plan: a research-backed method that boosts follow-through. Your plan becomes an if-then affirmation.</p>
+    ${isNew ? "" : `<label class="row" style="min-height:44px"><input type="checkbox" id="gach" ${g.achieved ? "checked" : ""}> <b>I achieved this!</b></label><div class="card stack" style="gap:8px"><b class="small muted">Preview</b>${prev}</div>`}
+    <button class="btn block" data-act="gsave">${isNew ? "Add goal" : "Save"}</button>${isNew ? "" : `<button class="soft" data-act="gdel" style="align-self:center;color:var(--muted)">${ic("trash")} Delete goal</button>`}</div>`);
+}
+const SCIENCE = [
+  ["Self-affirmation activates reward circuits","Brain-scan studies (Cascio et al., 2016) found that self-affirmation activates the brain's self-processing and reward regions and predicted later behavior change.","Daily affirmations & ritual"],
+  ["Too-bold statements can backfire","Wood, Perunovic & Lee (2009): people with low self-esteem felt worse after repeating \"I am a lovable person\". When a statement feels false, the mind argues back. Bridge statements (\"I am becoming…\") avoid this.","Gentle / Balanced / Bold tone"],
+  ["Talk to yourself by name","Kross et al. (2014): using your own name or \"you\" in self-talk improved performance and lowered anxiety under stress.","Name-based affirmations"],
+  ["Dreaming alone isn't enough: add a plan","Oettingen's research shows positive fantasies alone can reduce effort. Mental contrasting with if-then plans (WOOP) reliably boosts goal attainment (Gollwitzer & Sheeran, 2006).","Why · Obstacle · Plan on every goal"],
+  ["Gratitude & evidence","Gratitude journaling is linked to higher well-being (Emmons & McCullough, 2003). Logging small wins gives your brain real evidence for the new identity.","Ritual gratitude & evidence log"],
+  ["Subliminals: an honest take","Lab studies show subliminal cues can nudge behavior only when they match a goal you already have (Karremans et al., 2006), and the effects are small. Commercial subliminal tapes haven't held up in controlled trials. Use Aura's subliminals as a relaxing repetition ritual, not magic.","Subliminal / Whisper / Audible modes"],
+  ["Binaural beats","A 2019 meta-analysis (Garcia-Argibay et al.) found small to moderate effects of binaural beats on anxiety, attention and memory. They need headphones: each ear hears a slightly different tone.","Delta to Gamma presets"],
+  ["Repetition builds habits","New habits take a median of about 66 days to become automatic (Lally et al., 2010). Streaks keep you showing up long enough for that to happen.","Streaks"],
+  ["Your own voice","We pay special attention to our own name and voice. Recording your affirmations makes them more personal and more memorable.","Record my voice & mirror work"]
+];
+function openScience() {
+  openLayer(topBar("The science") + `<div class="body"><p class="muted">Aura is built on research, and honest about the limits. Affirmations aren't a substitute for professional mental-health care.</p>
+    ${SCIENCE.map(([t, b, f]) => `<div class="card sci"><h3>${esc(t)}</h3><p class="small muted">${esc(b)}</p><span class="tag">In Aura: ${esc(f)}</span></div>`).join("")}</div>`);
+}
+function openImport() {
+  openLayer(topBar("Restore backup") + `<div class="body"><p class="muted">Paste a backup you copied from Aura. This replaces what's on this device.</p><textarea id="imp" style="min-height:200px" placeholder="Paste backup here"></textarea><button class="btn block" data-act="doimport">Restore</button></div>`);
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,[data-act]"); if (!t) return;
+  const d = t.dataset;
+  if (d.tab) { tab = d.tab; closeLayer(); render(); scrollTo(0, 0); return; }
+  if (d.ob) {
+    const dr = draft();
+    if (d.ob === "back") dr.step = Math.max(0, dr.step - 1);
+    else { if (dr.step === 1) dr.name = ($("#ob-name")?.value || "").trim(); dr.step++; }
+    save(); renderOnboarding(); scrollTo(0, 0); return;
+  }
+  if (d.cat) { const dr = draft(); dr.cats = dr.cats.includes(d.cat) ? dr.cats.filter(c => c !== d.cat) : [...dr.cats, d.cat]; save(); renderOnboarding(); return; }
+  if (d.tone) { draft().tone = d.tone; save(); renderOnboarding(); return; }
+  if (d.fav) { toggleFav(d.fav); const a = S.affs.find(x => x.id === d.fav); document.querySelectorAll(`[data-fav="${d.fav}"]`).forEach(b => b.innerHTML = ic("heart", a && a.fav ? "filled" : "")); if (tab === "library" && L.filter === "favs") paintList(); return; }
+  if (d.speak) { if (speakingId === d.speak) stopSpeak(); else { const a = S.affs.find(x => x.id === d.speak); if (a) speak(a.text, {id:a.id}); } return; }
+  if (d.share) { const a = S.affs.find(x => x.id === d.share); if (a) copy(a.text); return; }
+  if (d.mood) { const en = todayEntry(true); en.mood = +d.mood; save(); render(); return; }
+  if (d.r) {
+    if (d.r === "skip") { stopBreath(); R.step = "affirm"; paintRitual(); ritualSpeak(); }
+    else if (d.r === "said") { if (R.rep < 2) { R.rep++; paintRitual(); } else ritualNext(); }
+    else if (d.r === "nextaff") ritualNext();
+    else if (d.r === "auto") { R.auto = !R.auto; if (!R.auto) stopSpeak(); paintRitual(); }
+    else if (d.r === "tointent") { R.step = "intent"; paintRitual(); }
+    else if (d.r === "finish") { const en = todayEntry(true); const g = R.grat.map(x => x.trim()).filter(Boolean); if (g.length) en.grat = g; if (R.intent.trim()) en.intent = R.intent.trim(); S.read += R.deck.length; save(); markDay(); R.step = "done"; paintRitual(); }
+    return;
+  }
+  if (d.bp) { openBreathe(+d.bp); return; }
+  if (d.lf) { L.filter = d.lf; render(); return; }
+  if (d.lc !== undefined) { L.cat = d.lc || null; render(); return; }
+  if (d.read !== undefined) { openReader(libItems(), +d.read); return; }
+  if (d.del) { S.affs = S.affs.filter(a => a.id !== d.del); save(); paintList(); return; }
+  if (d.rd) { if (d.rd === "auto") { RD.auto = !RD.auto; paintReader(); if (RD.auto) readerSpeak(); else stopSpeak(); } else readerGo(+d.rd); return; }
+  if (d.nac) { $("#nacat").dataset.sel = d.nac; document.querySelectorAll("[data-nac]").forEach(b => b.innerHTML = chip(b.dataset.nac, b.dataset.nac === d.nac)); return; }
+  if (d.tone2) { S.tone = d.tone2; save(); render(); return; }
+  if (d.vm) { V.mode = d.vm; document.querySelectorAll("[data-vm]").forEach(b => b.classList.toggle("on", b.dataset.vm === d.vm)); if (V.mode === "slide" && V.every < 3) V.every = 5; if (V.mode === "flash" && V.every > 6) V.every = 2; paintVisSliders(); visLoop(shuffle(script())); return; }
+  if (d.preset !== undefined) { const p = PRESETS[+d.preset][2]; Object.assign(S.studio, p); save(); if (A.playing) { A.setBed(S.studio.bvol); A.setVoice(S.studio.vvol); A.setSound(S.studio); A.setWave(S.studio.wave); } render(); toast(PRESETS[+d.preset][0] + " preset applied"); return; }
+  if (d.src) { S.studio.src = d.src; save(); render(); return; }
+  if (d.scat) { S.studio.cat = d.scat; save(); render(); return; }
+  if (d.own) { S.studio.own = d.own === "1"; save(); render(); return; }
+  if (d.mode) { S.studio.mode = d.mode; S.studio.vvol = MODES[d.mode][0]; save(); A.setVoice(S.studio.vvol); render(); return; }
+  if (d.sound) { S.studio.sound = d.sound; save(); A.setSound(S.studio); render(); return; }
+  if (d.wave) { S.studio.wave = d.wave; save(); A.setWave(d.wave); render(); return; }
+  if (d.dur !== undefined) { S.studio.dur = +d.dur; save(); render(); return; }
+  if (d.jm) { const m = $("#jmood"); m.dataset.mood = d.jm; m.querySelectorAll("button").forEach(b => b.className = b.dataset.jm === d.jm ? "on" : "dim"); return; }
+  if (d.jedit) { const en = S.journal.find(x => x.id === d.jedit); if (en) openEntry(en); return; }
+  if (d.goalEdit) { const g = S.goals.find(x => x.id === d.goalEdit); if (g) openGoal(g); return; }
+  switch (d.act) {
+    case "close": closeLayer(); render(); break;
+    case "visui": { const c = $("#visctl"), tb = $("#visui .bar-top"); V.ui = !V.ui; [c, tb].forEach(x => x && (x.style.visibility = V.ui ? "visible" : "hidden")); break; }
+    case "ritual": openRitual(); break;
+    case "tab:studio": tab = "studio"; render(); scrollTo(0, 0); break;
+    case "visual": openVisual(); break;
+    case "breathe": openBreathe(0); break;
+    case "mirror": openMirror(); break;
+    case "camon": camOn(); break;
+    case "mnext": case "mprev": if (mirrorDeck.length) { mirrorI = (mirrorI + (d.act === "mnext" ? 1 : -1) + mirrorDeck.length) % mirrorDeck.length; $("#mtext").textContent = mirrorDeck[mirrorI].text; } break;
+    case "pstop": A.stop(); break;
+    case "play": togglePlay(); break;
+    case "record": openRecorder(); break;
+    case "rec": if (REC) recStop(); else recStart(); break;
+    case "recplay": recPlay(); break;
+    case "recdel": myVoice = null; idbSet("voice", null); S.studio.own = false; save(); { const m = $("#recmsg"); if (m) m.textContent = "Recording deleted."; } break;
+    case "science": openScience(); break;
+    case "slideshow": { const l = shuffle(libItems()); if (l.length) openReader(l, 0); break; }
+    case "regen": confirmBox("Regenerate your affirmations from your goals? Favorites and your own are kept.", "Regenerate", () => { regenerate(); render(); toast("Affirmations refreshed"); }); break;
+    case "addaff": openAddAff(); break;
+    case "polish": { const n = $("#na"); n.value = polish(n.value); break; }
+    case "saveaff": { const txt = polish($("#na").value); if (!txt) { toast("Write an affirmation first"); break; } S.affs.unshift(mk(txt, $("#nacat").dataset.sel, "bold", null, {fav:true, mine:true})); save(); closeLayer(); L.filter = "mine"; render(); toast("Saved to your affirmations"); break; }
+    case "jtoday": { const en = todayEntry(true); save(); openEntry(en); break; }
+    case "jsave": { const id = $("#jform").dataset.id, en = S.journal.find(x => x.id === id); if (!en) break; const mood = +$("#jmood").dataset.mood || null;
+      Object.assign(en, {mood, grat:[0,1,2].map(i => $("#jg" + i).value.trim()).filter(Boolean), intent:$("#ji").value.trim(), wins:$("#jw").value.trim(), note:$("#jn").value.trim()});
+      save(); if (en.wins || en.grat.length) markDay(); closeLayer(); render(); break; }
+    case "jdel": { const id = $("#jform").dataset.id; confirmBox("Delete this journal entry?", "Delete", () => { S.journal = S.journal.filter(x => x.id !== id); save(); closeLayer(); render(); }); break; }
+    case "addgoal": openGoal(null); break;
+    case "gsave": { const f = $("#gform"), text = $("#gtext").value.trim(); if (!text) { toast("Describe your goal first"); break; }
+      const g = {...(S.goals.find(x => x.id === f.dataset.id) || {id:f.dataset.id, at:Date.now(), achieved:false}), cat:$("#gcat").value, text, why:$("#gwhy").value.trim(), obstacle:$("#gob").value.trim(), plan:$("#gplan").value.trim()};
+      if ($("#gach")) g.achieved = $("#gach").checked;
+      f.dataset.new === "1" ? addGoal(g) : updateGoal(g); closeLayer(); render(); toast(g.achieved ? "Goal achieved! Congratulations" : "Affirmations updated"); break; }
+    case "gdel": { const id = $("#gform").dataset.id; confirmBox("Delete this goal and its affirmations? Favorites are kept.", "Delete", () => { deleteGoal(id); closeLayer(); render(); }); break; }
+    case "testvoice": speak(`${S.name ? S.name + ", " : ""}you are capable of amazing things.`); break;
+    case "export": copy(JSON.stringify({...S, draft:null})); break;
+    case "import": openImport(); break;
+    case "doimport": try { const j = JSON.parse($("#imp").value); if (!j || !Array.isArray(j.affs)) throw 0; S = fix(j); save(); closeLayer(); tab = "today"; render(); toast("Backup restored"); } catch (er) { toast("That doesn't look like an Aura backup"); } break;
+    case "reset": confirmBox("Erase all goals, affirmations, journal entries and streaks?", "Erase everything", () => { A.stop(); S = DEF(); save(); idbSet("voice", null); myVoice = null; tab = "today"; render(); }); break;
+  }
+});
+document.addEventListener("input", e => {
+  const t = e.target, d = t.dataset;
+  if (t.id === "libq") { L.q = t.value; paintList(); return; }
+  if (t.id === "ob-name") { draft().name = t.value; save(); const b = document.querySelector("[data-ob=next]"); if (b) b.textContent = t.value.trim() ? "Continue" : "Skip"; return; }
+  if (d.goal) { draft().goals[d.goal] = t.value; save(); const b = document.querySelector("[data-ob=next]"); if (b) b.disabled = !draft().cats.some(c => (draft().goals[c] || "").trim()); return; }
+  if (d.why) { draft().why[d.why] = t.value; save(); return; }
+  if (d.ob2) { draft().ob[d.ob2] = t.value; save(); return; }
+  if (d.plan) { draft().plan[d.plan] = t.value; save(); return; }
+  if (d.rg !== undefined) { R.grat[+d.rg] = t.value; return; }
+  if (d.rint !== undefined) { R.intent = t.value; return; }
+  if (t.id === "na") { $("#naneg").style.display = hasNeg(t.value) ? "block" : "none"; return; }
+  if (d.vs) { V[d.vs] = +t.value; const o = $("#vl-" + d.vs), f = $("#vissliders")._fmt; if (o && f) o.textContent = f[d.vs](V[d.vs]); return; }
+  if (d.st) { const v = +t.value; S.studio[d.st] = v; const o = $("#" + d.st + "-o"); if (o) o.textContent = fmtSt[d.st](v); if (d.st === "bvol") A.setBed(v); if (d.st === "vvol") A.setVoice(v); save(); return; }
+  if (d.me === "rate") { S.rate = +t.value; $("#merate-o").textContent = Math.round(S.rate * 100) + "%"; save(); return; }
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "mename") { S.name = t.value.trim(); save(); render(); }
+  if (t.id === "mevoice") { S.voice = t.value; save(); }
+  if (t.id === "gcat") { $("#gtext").placeholder = "e.g. " + CAT[t.value].ph; }
+  if (t.dataset.st === "layers" || t.dataset.st === "rate" || t.dataset.st === "pitch") { if (A.playing) toast("Press stop and play again to apply"); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("#layer").innerHTML) { closeLayer(); render(); }
+  if (RD && (e.key === "ArrowRight" || e.key === "ArrowLeft")) readerGo(e.key === "ArrowRight" ? 1 : -1);
+});
+
+/* ---------- boot ---------- */
+const start = data => { if (data && data.tab && TABS.some(x => x[0] === data.tab)) tab = data.tab; render(); };
+try { window.claude?.hot?.snapshot(() => ({tab})); } catch (e) {}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+if ("serviceWorker" in navigator && location.protocol === "https:" && /github\.io$/.test(location.hostname)) { navigator.serviceWorker.register("sw.js").catch(() => {}); }
+}
 </script>
 </body>
 </html>

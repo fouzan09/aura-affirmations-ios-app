@@ -1,6 +1,9 @@
-# Aura: Affirmations & Subliminals (iOS)
+# Aura: Affirmations & Subliminals
 
-A native SwiftUI iPhone app. It asks about your goals, turns them into personal affirmations, and builds subliminal audio sessions from them.
+**Use it now (web app):** https://fouzan09.github.io/aura-affirmations-ios-app/ 
+On iPhone, open it in Safari → Share → *Add to Home Screen* to install it like an app.
+
+This repo has two versions: a web app in `docs/` (no install, works in any browser) and a native SwiftUI iPhone app. It asks about your goals, turns them into personal affirmations, and builds subliminal audio sessions from them.
 
 ## Run it
 
@@ -80,5 +83,11 @@ Info.plist                   background audio mode (other keys are build setting
 - Export a subliminal as an .m4a to listen anywhere
 - iCloud sync, Apple Watch reminders, Siri Shortcuts ("Play my sleep subliminal")
 
-## Landing page
-`docs/` holds a static landing page. `.github/workflows/pages.yml` publishes it to GitHub Pages on every push to `main` that changes `docs/`.
+## Web app (`docs/`)
+- `docs/index.html`: the whole web app in one file (plain HTML/CSS/JS, no build step). Same features as the iOS app: goal-based affirmation engine, daily ritual, streaks, library, subliminal studio (Web Audio soundscapes + speech, or your own recorded voice with stacked layers), visual subliminal, breathing, mirror, journal with mood chart.
+- `docs/about.html`: landing page.
+- `manifest.webmanifest` + `sw.js`: installable and works offline.
+- Data stays in your browser (localStorage + IndexedDB). Use *Me → Copy backup* to move it to another device.
+- `.github/workflows/pages.yml` publishes `docs/` to GitHub Pages on every push to `main`.
+
+Differences from the native app: no push notifications, the AI voice can't be layered (your own recording can), and audio may pause when the phone locks.

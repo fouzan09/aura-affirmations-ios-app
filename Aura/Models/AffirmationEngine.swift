@@ -188,7 +188,12 @@ enum AffirmationEngine {
             return Phrase(isVerb: true, base: s, gerund: "becoming " + rest, becomeTarget: rest)
         }
         if verbs.contains(first) {
-            let g = ([gerund(first)] + words.dropFirst()).joined(separator: " ")
+            // "lose 8 kg and build abs" -> "losing 8 kg and building abs"
+            let g = words.enumerated().map { i, w -> String in
+                let lw = w.lowercased()
+                if i == 0 || (words[i - 1].lowercased() == "and" && verbs.contains(lw)) { return gerund(lw) }
+                return w
+            }.joined(separator: " ")
             return Phrase(isVerb: true, base: s, gerund: g, becomeTarget: nil)
         }
         return Phrase(isVerb: false, base: s, gerund: s, becomeTarget: nil)
